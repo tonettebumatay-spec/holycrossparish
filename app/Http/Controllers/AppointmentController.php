@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Kreait\Firebase\Contract\Messaging;
+use Kreait\Firebase\Messaging\CloudMessage;
+use Kreait\Firebase\Messaging\Notification;
 
 class AppointmentController extends Controller
 {
@@ -159,6 +162,15 @@ class AppointmentController extends Controller
         $record->is_locked = true;
         $record->save();
 
+        // 👇 NOTIFICATION PARA SA CANCELLED 👇
+        if ($record->user && $record->user->fcm_token) {
+            $this->sendPushNotification(
+                $record->user->fcm_token,
+                "Booking Cancelled ❌",
+                "Your {$record->service_type} request has been cancelled. Reason: {$record->cancellation_reason}"
+            );
+        }
+
         return back()->with('success', 'Appointment cancelled successfully.');
     }
 
@@ -178,6 +190,16 @@ class AppointmentController extends Controller
         $record->expiry_reminder_sent = false;
 
         $record->save();
+
+        // 👇 NOTIFICATION PARA SA APPROVED 👇
+        if ($record->user && $record->user->fcm_token) {
+            $formattedDate = \Carbon\Carbon::parse($record->appointment_date)->format('M d, Y');
+            $this->sendPushNotification(
+                $record->user->fcm_token,
+                "Booking Approved! 🎉",
+                "Your {$record->service_type} request for {$formattedDate} has been approved."
+            );
+        }
 
         return back()->with('success', 'Appointment schedule has been set.');
     }
@@ -217,7 +239,6 @@ class AppointmentController extends Controller
                     'status' => $item->status ?? 'pending',
                     'cancellation_reason' => $item->cancellation_reason,
                     'is_locked' => (bool) ($item->is_locked ?? false),
-                    // ✅ FIX: Handle string expires_at safely
                     'expires_at' => $item->expires_at ? \Carbon\Carbon::parse($item->expires_at)->toDateTimeString() : null,
                     'time_remaining' => $item->time_remaining,
                     'is_expired' => $item->isExpired(),
@@ -316,7 +337,7 @@ class AppointmentController extends Controller
 
             $appointment->update([
                 'status' => 'pending',
-                'expires_at' => \Carbon\Carbon::now()->addHours(24)->format('Y-m-d H:i:s'), // ✅ safe string
+                'expires_at' => \Carbon\Carbon::now()->addHours(24)->format('Y-m-d H:i:s'),
                 'expired_at' => null,
                 'expiry_reminder_sent' => false,
             ]);
@@ -338,12 +359,31 @@ class AppointmentController extends Controller
 
             $appointment->update([
                 'status' => 'expired',
-                'expired_at' => \Carbon\Carbon::now()->format('Y-m-d H:i:s'), // ✅ safe string
+                'expired_at' => \Carbon\Carbon::now()->format('Y-m-d H:i:s'),
             ]);
 
             return back()->with('success', 'Booking expired successfully!');
         } catch (\Exception $e) {
             return back()->with('error', 'Failed to expire booking: ' . $e->getMessage());
+        }
+    }
+
+    // 👇 BAGONG FUNCTION PARA SA FIREBASE NOTIFICATION 👇
+    private function sendPushNotification($fcmToken, $title, $body)
+    {
+        try {
+            $messaging = app(Messaging::class);
+            
+            $message = CloudMessage::withTarget('token', $fcmToken)
+                ->withNotification(Notification::create($title, $body))
+                ->withData([
+                    'type' => 'booking_update'
+                ]);
+
+            $messaging->send($message);
+            Log::info("FCM Notification sent to: {$fcmToken}");
+        } catch (\Exception $e) {
+            Log::error('FCM Send Error: ' . $e->getMessage());
         }
     }
 }
