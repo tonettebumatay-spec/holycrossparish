@@ -17,6 +17,7 @@ use App\Http\Controllers\SupportApiController;
 use App\Http\Controllers\MarriageBannController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\Api\BibleVerseApiController;
+use App\Http\Controllers\Api\NotificationApiController; // 👈 IDINAGDAG
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 
@@ -100,12 +101,17 @@ Route::prefix('v1')->group(function () {
         Route::delete('/availability/{id}', [AppointmentAvailabilityController::class, 'destroy']);
         Route::patch('/availability/{id}/toggle', [AppointmentAvailabilityController::class, 'toggleActive']);
 
-        // 👇 BAGONG DAGDAG: SAVE FCM TOKEN 👇
+        // 👇 SAVE FCM TOKEN 👇
         Route::post('/save-fcm-token', function (Request $request) {
             $request->validate(['token' => 'required|string']);
             $request->user()->update(['fcm_token' => $request->token]);
             return response()->json(['success' => true]);
         });
+
+        // 👇 BAGONG DAGDAG: NOTIFICATIONS API 👇
+        Route::get('/notifications', [NotificationApiController::class, 'index']);
+        Route::post('/notifications/{id}/read', [NotificationApiController::class, 'markAsRead']);
+        // 👆 HANGGANG DITO 👆
     });
 
     if (app()->environment('local')) {
