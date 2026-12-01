@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Certificate;
 use App\Models\BookingRequirement;
+use App\Models\User;
 use App\Mail\CertificateCompletedMail;
 use App\Mail\CertificateCancelledMail; // ✅ Bago
+use App\Notifications\NewCertificateRequestNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -52,9 +54,18 @@ class CertificateController extends Controller
 
         $validated['status'] = 'pending';
 
-        Certificate::create($validated);
+        $certificate = Certificate::create($validated);
 
         // 👇 ✅ DINAGDAG: NOTIFICATION PARA SA ADMIN (WEB REQUEST) 👇
+        try {
+            $admins = User::where('is_admin', true)->get();
+            foreach ($admins as $admin) {
+                $admin->notify(new NewCertificateRequestNotification($certificate, 'web'));
+            }
+        } catch (\Exception $e) {
+            Log::error('Certificate Notification Error (Web): ' . $e->getMessage());
+        }
+
         event(new NewAdminNotification(
             'Bagong Certificate Request! 📜',
             "Si {$validated['full_name']} ay nag-request ng {$validated['certificate_type']}.",
@@ -121,6 +132,15 @@ class CertificateController extends Controller
             ]);
 
             // 👇 ✅ DINAGDAG: NOTIFICATION PARA SA ADMIN (ANDROID APP REQUEST) 👇
+            try {
+                $admins = User::where('is_admin', true)->get();
+                foreach ($admins as $admin) {
+                    $admin->notify(new NewCertificateRequestNotification($record, 'app'));
+                }
+            } catch (\Exception $e) {
+                Log::error('Certificate Notification Error (App): ' . $e->getMessage());
+            }
+
             event(new NewAdminNotification(
                 'Bagong Certificate Request (App)! 📱',
                 "Si {$userName} ay nag-request ng {$certificateType}.",

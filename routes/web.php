@@ -16,7 +16,7 @@ use App\Http\Controllers\MarriageBannController;
 use App\Http\Controllers\PublicBannController;
 use App\Http\Controllers\PasswordResetController; 
 use App\Http\Controllers\Admin\AppointmentAvailabilityController;
-use App\Http\Controllers\Admin\BibleVerseController; // 👈 IDINAGDAG
+use App\Http\Controllers\Admin\BibleVerseController;
 use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
@@ -44,10 +44,39 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
-Route::post('/notifications/mark-all-read', [\App\Http\Controllers\NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
+    Route::get('/notifications/latest-unread', function () {
+        $user = auth()->user();
 
-    // 👇 IDINAGDAG DITO ANG BIBLE VERSE ROUTES PARA SA ADMIN
+        if (!$user) {
+            return response()->json(['notification' => null, 'unread_count' => 0]);
+        }
+
+        $unreadCount = $user->unreadNotifications()->count();
+        $latest = $user->unreadNotifications()->latest()->first();
+
+        if (!$latest) {
+            return response()->json([
+                'notification' => null,
+                'unread_count' => $unreadCount,
+            ]);
+        }
+
+        $data = is_array($latest->data) ? $latest->data : [];
+
+        return response()->json([
+            'unread_count' => $unreadCount,
+            'notification' => [
+                'id' => $latest->id,
+                'title' => $data['title'] ?? 'Notification',
+                'message' => $data['message'] ?? '',
+                'url' => $data['url'] ?? route('notifications.index'),
+            ],
+        ]);
+    })->name('notifications.latestUnread');
+
+    // 👇 BIBLE VERSE & AVAILABILITY ROUTES PARA SA ADMIN
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('availability/bulk', [AppointmentAvailabilityController::class, 'storeBulk'])->name('availability.bulk');
         Route::delete('availability/delete-archived', [AppointmentAvailabilityController::class, 'deleteArchived'])->name('availability.deleteArchived');

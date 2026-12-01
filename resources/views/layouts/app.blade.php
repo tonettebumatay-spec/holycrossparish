@@ -60,6 +60,24 @@
         $recentNotifications = $authUser ? $authUser->notifications()->latest()->take(5)->get() : collect();
     @endphp
 
+    <!-- TOP FLOATING NOTIFICATION POP-UP -->
+    <div id="top-notif-banner"
+         class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-3">
+        <a id="top-notif-link" href="{{ route('notifications.index') }}"
+           class="flex items-center gap-4 bg-white text-gray-900 px-5 py-3.5 rounded-2xl shadow-2xl border border-gray-200 hover:bg-gray-50 transition">
+            <div class="w-11 h-11 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center text-gray-500">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/>
+                </svg>
+            </div>
+            <div class="flex-1 min-w-0">
+                <p id="top-notif-title" class="text-sm font-bold text-gray-900 truncate">Notification</p>
+                <p id="top-notif-message" class="text-xs text-gray-600 truncate mt-0.5">Here's notification text!</p>
+            </div>
+            <span class="text-xs font-medium text-gray-400 flex-shrink-0">now</span>
+        </a>
+    </div>
+
     <div class="min-h-screen">
         <header class="bg-white pt-10 pb-6 px-10 border-b border-gray-100">
             <div class="max-w-7xl mx-auto flex justify-between items-start">
@@ -240,6 +258,77 @@
                         }
                     });
             }
+
+            // AUTO-CHECK EVERY 5 SECONDS (NO REFRESH NEEDED)
+            let lastSeenNotifId = null;
+            let hideBannerTimeout = null;
+
+            function showTopPopUp(notif) {
+                const banner = document.getElementById('top-notif-banner');
+                const link = document.getElementById('top-notif-link');
+                const titleEl = document.getElementById('top-notif-title');
+                const msgEl = document.getElementById('top-notif-message');
+
+                if (!banner || !titleEl || !msgEl) return;
+
+                titleEl.textContent = notif.title || 'Notification';
+                msgEl.textContent = notif.message || '';
+                if (link && notif.url) {
+                    link.href = notif.url;
+                }
+
+                banner.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    banner.classList.remove('opacity-0', '-translate-y-3');
+                    banner.classList.add('opacity-100', 'translate-y-0');
+                });
+
+                if (hideBannerTimeout) clearTimeout(hideBannerTimeout);
+                hideBannerTimeout = setTimeout(() => {
+                    banner.classList.remove('opacity-100', 'translate-y-0');
+                    banner.classList.add('opacity-0', '-translate-y-3');
+                    setTimeout(() => banner.classList.add('hidden'), 300);
+                }, 6000);
+            }
+
+            function updateBellBadge(count) {
+                const dot = document.getElementById('notif-dot');
+                if (!dot) return;
+
+                if (count > 0) {
+                    dot.classList.remove('hidden');
+                    dot.textContent = count > 99 ? '99+' : count;
+                } else {
+                    dot.classList.add('hidden');
+                    dot.textContent = '';
+                }
+            }
+
+            async function pollNotifications() {
+                try {
+                    const res = await fetch("{{ route('notifications.latestUnread') }}", {
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    if (!res.ok) return;
+
+                    const data = await res.json();
+                    updateBellBadge(data.unread_count ?? 0);
+
+                    if (data.notification && data.notification.id) {
+                        if (lastSeenNotifId === null) {
+                            lastSeenNotifId = data.notification.id;
+                        } else if (data.notification.id !== lastSeenNotifId) {
+                            lastSeenNotifId = data.notification.id;
+                            showTopPopUp(data.notification);
+                        }
+                    }
+                } catch (err) {
+                    // Tahimik lang kung may pansamantalang network drop
+                }
+            }
+
+            pollNotifications();
+            setInterval(pollNotifications, 5000);
         });
     </script>
 </body>
