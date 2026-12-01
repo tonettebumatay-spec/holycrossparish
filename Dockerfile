@@ -30,6 +30,12 @@ RUN composer require symfony/mime --no-interaction --no-scripts
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/apache2.conf
 
+# ✅ DINAGDAG: Kailangan ito bago mag-build para mabasa ni Vite ang keys
+ARG VITE_PUSHER_APP_KEY
+ARG VITE_PUSHER_APP_CLUSTER
+ENV VITE_PUSHER_APP_KEY=$VITE_PUSHER_APP_KEY
+ENV VITE_PUSHER_APP_CLUSTER=$VITE_PUSHER_APP_CLUSTER
+
 # Final Install
 # --no-scripts prevents artisan from running before the DB is configured
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
