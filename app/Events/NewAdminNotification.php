@@ -25,7 +25,12 @@ class NewAdminNotification implements ShouldBroadcast
 
     public function broadcastOn()
     {
-        // Ito yung channel kung saan tayo makikinig sa frontend
         return new Channel('admin-notifications');
+    }
+
+    // ✅ DINAGDAG: Para maging '.NewAdminNotification' ang pangalan sa JS
+    public function broadcastAs()
+    {
+        return 'NewAdminNotification';
     }
 }

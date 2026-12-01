@@ -14,12 +14,10 @@
     <!-- Tailwind CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Alpine.js CDN (Essential for the button to work) -->
+    <!-- Alpine.js CDN -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-    <!-- ========================================== -->
-    <!-- FLATPICKR CSS (Para sa Calendar Design)    -->
-    <!-- ========================================== -->
+    <!-- FLATPICKR CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
 
@@ -69,18 +67,15 @@
                     </div>
                 </div>
                 
-                <!-- ✅ DINAGDAG: Notification Bell at Logout Button Container -->
+                <!-- Notification Bell at Logout Button -->
                 <div class="flex items-center gap-4">
-                    <!-- Notification Bell -->
                     <div class="relative cursor-pointer">
                         <svg class="w-7 h-7 text-gray-600 hover:text-gray-900 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
                         </svg>
-                        <!-- Red Dot Indicator (Lalabas kapag may notification) -->
                         <span id="notif-dot" class="hidden absolute top-0 right-0 block h-3 w-3 rounded-full bg-red-500 ring-2 ring-white"></span>
                     </div>
 
-                    <!-- Logout Button -->
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="bg-[#e11d48] hover:bg-[#be123c] text-white px-8 py-2 rounded-full font-semibold transition shadow-md uppercase text-sm tracking-wider">
@@ -118,18 +113,14 @@
         </main>
     </div>
 
-    <!-- ========================================== -->
-    <!-- FLATPICKR JS (Para gumana ang Calendar)    -->
-    <!-- ========================================== -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     
-    <!-- ✅ DINAGDAG: SweetAlert at Vite (Para sa Notification) -->
+    <!-- SweetAlert at Vite -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @vite(['resources/js/app.js'])
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // I-initialize ang Datepicker sa lahat ng input na may class na "flatpickr-date"
             flatpickr(".flatpickr-date", {
                 dateFormat: "Y-m-d",
                 defaultDate: "today",
@@ -137,7 +128,6 @@
                 allowInput: false,
             });
 
-            // Optional: Para sa Time input
             flatpickr(".flatpickr-time", {
                 enableTime: true,
                 noCalendar: true,
@@ -147,7 +137,6 @@
                 allowInput: false,
             });
 
-            // 👇 AUTO-DISMISS FLASH MESSAGES 👇
             const flashSuccess = document.getElementById('flash-success');
             if (flashSuccess) {
                 setTimeout(() => {
@@ -165,17 +154,15 @@
             }
 
             // ==========================================
-            // ✅ DINAGDAG: REAL-TIME NOTIFICATION LISTENER
+            // REAL-TIME NOTIFICATION LISTENER
             // ==========================================
             if (window.Echo) {
                 window.Echo.channel('admin-notifications')
                     .listen('.NewAdminNotification', (e) => {
                         
-                        // 1. Ipakita ang Red Dot sa Bell
                         const notifDot = document.getElementById('notif-dot');
                         if (notifDot) notifDot.classList.remove('hidden');
 
-                        // 2. Ipakita ang SweetAlert Pop-up
                         const Toast = Swal.mixin({
                             toast: true,
                             position: 'top-end',
