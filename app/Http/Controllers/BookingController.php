@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Appointment;
 use App\Models\AppointmentAvailability;
+use App\Models\User; // 👈 IDINAGDAG
+use App\Notifications\NewAppointmentNotification; // 👈 IDINAGDAG
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
@@ -129,7 +131,6 @@ class BookingController extends Controller
                     'status'           => 'pending',
                     'user_id'          => $requestUserId,
                     'email'            => $requestEmail ?? ($parsed['email'] ?? null),
-                    // FIX: Plain string format (walang timezone)
                     'expires_at'       => \Carbon\Carbon::now()->addHours(24)->format('Y-m-d H:i:s'),
                 ]);
 
@@ -147,6 +148,17 @@ class BookingController extends Controller
             }
 
             $record = $booking['booking'];
+
+            // 👇 IDINAGDAG NA NOTIFICATION SA MGA ADMIN 👇
+            try {
+                $admins = User::where('is_admin', true)->get();
+                foreach ($admins as $admin) {
+                    $admin->notify(new NewAppointmentNotification($record));
+                }
+            } catch (\Exception $e) {
+                Log::error("Admin Notification Error: " . $e->getMessage());
+            }
+            // 👆 HANGGANG DITO 👆
 
             Log::info("API_BOOKING_CREATED_{$type}", [
                 'booking_id' => $record->id ?? null,

@@ -17,6 +17,7 @@ use App\Http\Controllers\PublicBannController;
 use App\Http\Controllers\PasswordResetController; 
 use App\Http\Controllers\Admin\AppointmentAvailabilityController;
 use App\Http\Controllers\Admin\BibleVerseController; // 👈 IDINAGDAG
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/auth.php';
@@ -42,6 +43,9 @@ Route::post('/reset-password-final', [PasswordResetController::class, 'resetPass
 Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index'])->name('notifications.index');
+Route::post('/notifications/mark-all-read', [\App\Http\Controllers\NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
 
     // 👇 IDINAGDAG DITO ANG BIBLE VERSE ROUTES PARA SA ADMIN
     Route::prefix('admin')->name('admin.')->group(function () {

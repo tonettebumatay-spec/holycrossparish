@@ -5,25 +5,22 @@ namespace App\Http\Controllers;
 use App\Models\SupportConversation;
 use App\Models\SupportMessage;
 use App\Models\SupportSetting;
+use App\Models\User; // 👈 IDINAGDAG
+use App\Notifications\NewSupportMessageNotification; // 👈 IDINAGDAG
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
 class SupportApiController extends Controller
 {
-    /**
-     * Get or create a conversation for the logged-in user.
-     */
     public function getOrCreateConversation(Request $request)
     {
         try {
             $user = $request->user();
 
-            // ✅ Hanapin ang existing conversation
             $conversation = SupportConversation::where('user_id', $user->id)
                 ->where('is_archived', false)
                 ->first();
 
-            // ✅ Kung wala, gumawa ng bago
             if (!$conversation) {
                 $conversation = SupportConversation::create([
                     'user_id' => $user->id,
@@ -54,9 +51,6 @@ class SupportApiController extends Controller
         }
     }
 
-    /**
-     * Get messages for the logged-in user's conversation.
-     */
     public function getMessages(Request $request)
     {
         try {
@@ -73,7 +67,6 @@ class SupportApiController extends Controller
                 ]);
             }
 
-            // ✅ Mark all admin/auto_reply messages as read
             $conversation->messages()
                 ->whereIn('sender_type', ['admin', 'auto_reply'])
                 ->where('is_read', false)
@@ -82,7 +75,6 @@ class SupportApiController extends Controller
                     'read_at' => now(),
                 ]);
 
-            // ✅ Reset unread count
             $conversation->update(['unread_by_user' => 0]);
 
             $messages = $conversation->messages()
@@ -113,9 +105,6 @@ class SupportApiController extends Controller
         }
     }
 
-    /**
-     * Send a message from the user.
-     */
     public function sendMessage(Request $request)
     {
         try {
@@ -125,7 +114,6 @@ class SupportApiController extends Controller
 
             $user = $request->user();
 
-            // ✅ Hanapin o gumawa ng conversation
             $conversation = SupportConversation::where('user_id', $user->id)
                 ->where('is_archived', false)
                 ->first();
@@ -142,7 +130,6 @@ class SupportApiController extends Controller
                 ]);
             }
 
-            // ✅ Save user message
             $userMessage = SupportMessage::create([
                 'conversation_id' => $conversation->id,
                 'user_id' => $user->id,
@@ -157,17 +144,25 @@ class SupportApiController extends Controller
                 'unread_by_admin' => $conversation->unread_by_admin + 1,
             ]);
 
-            // ✅ Check kung may auto-reply
+            // 👇 IDINAGDAG NA NOTIFICATION SA MGA ADMIN 👇
+            try {
+                $admins = User::where('is_admin', true)->get();
+                foreach ($admins as $admin) {
+                    $admin->notify(new NewSupportMessageNotification($conversation));
+                }
+            } catch (\Exception $e) {
+                Log::error("Support Notification Error: " . $e->getMessage());
+            }
+            // 👆 HANGGANG DITO 👆
+
             $autoReplyEnabled = SupportSetting::getValue('auto_reply_enabled', '1');
             $autoReplyMessage = SupportSetting::getValue('auto_reply_message');
 
             $autoReply = null;
 
-            // ✅ Kung first message, mag-send ng auto-reply
             $messageCount = $conversation->messages()->count();
 
             if ($autoReplyEnabled === '1' && $autoReplyMessage && $messageCount <= 1) {
-                // ✅ Check kung may admin message na (baka online ang admin)
                 $hasAdminMessage = $conversation->messages()
                     ->where('sender_type', 'admin')
                     ->exists();
@@ -205,9 +200,6 @@ class SupportApiController extends Controller
         }
     }
 
-    /**
-     * Get support info (contact details, office hours).
-     */
     public function getSupportInfo()
     {
         try {

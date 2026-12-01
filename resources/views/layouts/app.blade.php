@@ -54,6 +54,12 @@
     </style>
 </head>
 <body class="font-sans antialiased bg-[#f3f4f6]">
+    @php
+        $authUser = Auth::user();
+        $unreadCount = $authUser ? $authUser->unreadNotifications()->count() : 0;
+        $recentNotifications = $authUser ? $authUser->notifications()->latest()->take(5)->get() : collect();
+    @endphp
+
     <div class="min-h-screen">
         <header class="bg-white pt-10 pb-6 px-10 border-b border-gray-100">
             <div class="max-w-7xl mx-auto flex justify-between items-start">
@@ -63,19 +69,66 @@
                     </div>
                     <div>
                         <h1 class="text-4xl font-bold text-gray-900 tracking-tight">Holy Cross Parish Portal</h1>
-                        <p class="text-gray-500 text-lg mt-2 font-medium">Welcome back, {{ Auth::user()->name }}</p>
+                        <p class="text-gray-500 text-lg mt-2 font-medium">Welcome back, {{ $authUser->name ?? 'User' }}</p>
                     </div>
                 </div>
                 
-                <!-- Notification Bell at Logout Button -->
+                <!-- ✅ NOTIFICATION BELL + DROPDOWN + LOGOUT -->
                 <div class="flex items-center gap-4">
-                    <div class="relative cursor-pointer">
-                        <svg class="w-7 h-7 text-gray-600 hover:text-gray-900 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
-                        </svg>
-                        <span id="notif-dot" class="hidden absolute top-0 right-0 block h-3 w-3 rounded-full bg-red-500 ring-2 ring-white"></span>
+                    <div x-data="{ open: false }" class="relative">
+                        <button type="button" @click="open = !open" class="relative p-2 text-gray-600 hover:text-gray-900 transition focus:outline-none" aria-label="Notifications">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+
+                            <!-- Badge / Red Dot Indicator -->
+                            <span id="notif-dot" class="{{ $unreadCount > 0 ? '' : 'hidden' }} absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold leading-none text-white bg-red-600 rounded-full ring-2 ring-white">
+                                {{ $unreadCount > 99 ? '99+' : ($unreadCount > 0 ? $unreadCount : '') }}
+                            </span>
+                        </button>
+
+                        <!-- Dropdown Listahan -->
+                        <div x-show="open"
+                             @click.away="open = false"
+                             x-transition
+                             style="display: none;"
+                             class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl overflow-hidden z-50 border border-gray-100">
+                            <div class="px-4 py-3 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
+                                <h3 class="text-sm font-bold text-gray-700">Notifications</h3>
+
+                                @if($unreadCount > 0)
+                                    <form method="POST" action="{{ route('notifications.markAllRead') }}">
+                                        @csrf
+                                        <button type="submit" class="text-xs text-blue-600 hover:underline font-medium">
+                                            Mark all as read
+                                        </button>
+                                    </form>
+                                @endif
+                            </div>
+
+                            <div class="max-h-72 overflow-y-auto divide-y divide-gray-100">
+                                @forelse($recentNotifications as $notification)
+                                    @php
+                                        $data = is_array($notification->data) ? $notification->data : [];
+                                    @endphp
+                                    <a href="{{ $data['url'] ?? route('notifications.index') }}"
+                                       class="block px-4 py-3 hover:bg-gray-50 transition {{ $notification->read_at ? 'opacity-70 bg-white' : 'bg-blue-50/70' }}">
+                                        <p class="text-sm font-semibold text-gray-800">{{ $data['title'] ?? 'New Notification' }}</p>
+                                        <p class="text-xs text-gray-600 mt-1">{{ $data['message'] ?? '' }}</p>
+                                        <p class="text-[10px] text-gray-400 mt-1.5">{{ $notification->created_at->diffForHumans() }}</p>
+                                    </a>
+                                @empty
+                                    <p class="px-4 py-6 text-center text-sm text-gray-500">No notifications yet.</p>
+                                @endforelse
+                            </div>
+
+                            <a href="{{ route('notifications.index') }}" class="block px-4 py-3 text-center text-sm text-[#4d290a] font-bold bg-gray-50 hover:bg-gray-100 border-t border-gray-100">
+                                View All Notifications
+                            </a>
+                        </div>
                     </div>
 
+                    <!-- Logout Button -->
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="bg-[#e11d48] hover:bg-[#be123c] text-white px-8 py-2 rounded-full font-semibold transition shadow-md uppercase text-sm tracking-wider">
@@ -113,9 +166,10 @@
         </main>
     </div>
 
+    <!-- FLATPICKR JS -->
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     
-    <!-- SweetAlert at Vite -->
+    <!-- SweetAlert2 at Vite -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @vite(['resources/js/app.js'])
 
@@ -153,29 +207,37 @@
                 }, 3000);
             }
 
-            // ==========================================
-            // REAL-TIME NOTIFICATION LISTENER
-            // ==========================================
+            const Toast = typeof Swal !== 'undefined' ? Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 5000,
+                timerProgressBar: true,
+            }) : null;
+
+            @if(session('new_notification'))
+                if (Toast) {
+                    Toast.fire({
+                        icon: 'info',
+                        title: @json(session('new_notification.title')),
+                        text: @json(session('new_notification.message')),
+                    });
+                }
+            @endif
+
             if (window.Echo) {
                 window.Echo.channel('admin-notifications')
                     .listen('.NewAdminNotification', (e) => {
-                        
                         const notifDot = document.getElementById('notif-dot');
                         if (notifDot) notifDot.classList.remove('hidden');
 
-                        const Toast = Swal.mixin({
-                            toast: true,
-                            position: 'top-end',
-                            showConfirmButton: false,
-                            timer: 5000,
-                            timerProgressBar: true,
-                        });
-
-                        Toast.fire({
-                            icon: 'info',
-                            title: e.title,
-                            text: e.message,
-                        });
+                        if (Toast) {
+                            Toast.fire({
+                                icon: 'info',
+                                title: e.title,
+                                text: e.message,
+                            });
+                        }
                     });
             }
         });
