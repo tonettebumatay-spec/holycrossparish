@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
+use App\Events\NewAdminNotification; // ✅ DINAGDAG PARA SA REAL-TIME NOTIFICATION
 
 class CertificateController extends Controller
 {
@@ -52,6 +53,13 @@ class CertificateController extends Controller
         $validated['status'] = 'pending';
 
         Certificate::create($validated);
+
+        // 👇 ✅ DINAGDAG: NOTIFICATION PARA SA ADMIN (WEB REQUEST) 👇
+        event(new NewAdminNotification(
+            'Bagong Certificate Request! 📜',
+            "Si {$validated['full_name']} ay nag-request ng {$validated['certificate_type']}.",
+            route('certificates.index')
+        ));
 
         return redirect()->route('certificates.index')->with('success', 'Certificate request submitted successfully!');
     }
@@ -111,6 +119,13 @@ class CertificateController extends Controller
                 'certificate_id' => $record->id,
                 'type'           => $certificateType,
             ]);
+
+            // 👇 ✅ DINAGDAG: NOTIFICATION PARA SA ADMIN (ANDROID APP REQUEST) 👇
+            event(new NewAdminNotification(
+                'Bagong Certificate Request (App)! 📱',
+                "Si {$userName} ay nag-request ng {$certificateType}.",
+                route('certificates.index')
+            ));
 
             return response()->json([
                 'success' => true,

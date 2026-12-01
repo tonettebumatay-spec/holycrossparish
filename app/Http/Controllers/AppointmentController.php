@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Kreait\Firebase\Contract\Messaging;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
+use App\Events\NewAdminNotification; // ✅ DINAGDAG PARA SA REAL-TIME NOTIFICATION
 
 class AppointmentController extends Controller
 {
@@ -191,7 +192,14 @@ class AppointmentController extends Controller
 
         $record->save();
 
-        // 👇 NOTIFICATION PARA SA APPROVED 👇
+        // 👇 ✅ DINAGDAG: NOTIFICATION PARA SA ADMIN (REAL-TIME POPUP) 👇
+        event(new NewAdminNotification(
+            'Appointment Approved! ✅',
+            "Ang appointment ni {$record->user_name} ay naka-schedule na.",
+            route('appointments.index')
+        ));
+
+        // 👇 NOTIFICATION PARA SA APPROVED (FIREBASE) 👇
         if ($record->user && $record->user->fcm_token) {
             $formattedDate = \Carbon\Carbon::parse($record->appointment_date)->format('M d, Y');
             $this->sendPushNotification(
