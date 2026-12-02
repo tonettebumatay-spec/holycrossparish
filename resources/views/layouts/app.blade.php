@@ -62,8 +62,7 @@
 
     <!-- TOP FLOATING NOTIFICATION POP-UP -->
     <div id="top-notif-banner"
-         style="display: none; z-index: 99999;"
-         class="fixed top-5 left-1/2 -translate-x-1/2 w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-3">
+         style="display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 999999; width: 92%; max-width: 440px;">
         <a id="top-notif-link" href="{{ route('notifications.index') }}"
            class="flex items-center gap-4 bg-white text-gray-900 px-5 py-3.5 rounded-2xl shadow-2xl border border-gray-200 hover:bg-gray-50 transition">
             <div class="w-11 h-11 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center text-gray-500">
@@ -320,20 +319,10 @@
                 }
 
                 banner.style.display = 'block';
-                banner.classList.remove('hidden');
-                requestAnimationFrame(() => {
-                    banner.classList.remove('opacity-0', '-translate-y-3');
-                    banner.classList.add('opacity-100', 'translate-y-0');
-                });
 
                 if (hideBannerTimeout) clearTimeout(hideBannerTimeout);
                 hideBannerTimeout = setTimeout(() => {
-                    banner.classList.remove('opacity-100', 'translate-y-0');
-                    banner.classList.add('opacity-0', '-translate-y-3');
-                    setTimeout(() => {
-                        banner.style.display = 'none';
-                        banner.classList.add('hidden');
-                    }, 300);
+                    banner.style.display = 'none';
                 }, 6000);
             }
 
