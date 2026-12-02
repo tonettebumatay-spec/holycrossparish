@@ -62,7 +62,8 @@
 
     <!-- TOP FLOATING NOTIFICATION POP-UP -->
     <div id="top-notif-banner"
-         class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-3">
+         style="display: none; z-index: 99999;"
+         class="fixed top-5 left-1/2 -translate-x-1/2 w-[92%] max-w-md transition-all duration-300 opacity-0 -translate-y-3">
         <a id="top-notif-link" href="{{ route('notifications.index') }}"
            class="flex items-center gap-4 bg-white text-gray-900 px-5 py-3.5 rounded-2xl shadow-2xl border border-gray-200 hover:bg-gray-50 transition">
             <div class="w-11 h-11 rounded-full bg-gray-200 flex-shrink-0 flex items-center justify-center text-gray-500">
@@ -114,29 +115,28 @@
                             <div class="px-4 py-3 bg-gray-50 border-b border-gray-100 flex justify-between items-center">
                                 <h3 class="text-sm font-bold text-gray-700">Notifications</h3>
 
-                                @if($unreadCount > 0)
-                                    <form method="POST" action="{{ route('notifications.markAllRead') }}">
-                                        @csrf
-                                        <button type="submit" class="text-xs text-blue-600 hover:underline font-medium">
-                                            Mark all as read
-                                        </button>
-                                    </form>
-                                @endif
+                                <form id="mark-all-read-form" method="POST" action="{{ route('notifications.markAllRead') }}" class="{{ $unreadCount > 0 ? '' : 'hidden' }}">
+                                    @csrf
+                                    <button type="submit" class="text-xs text-blue-600 hover:underline font-medium">
+                                        Mark all as read
+                                    </button>
+                                </form>
                             </div>
 
-                            <div class="max-h-72 overflow-y-auto divide-y divide-gray-100">
+                            <div id="notif-dropdown-list" class="max-h-72 overflow-y-auto divide-y divide-gray-100">
                                 @forelse($recentNotifications as $notification)
                                     @php
                                         $data = is_array($notification->data) ? $notification->data : [];
                                     @endphp
                                     <a href="{{ $data['url'] ?? route('notifications.index') }}"
+                                       data-notif-id="{{ $notification->id }}"
                                        class="block px-4 py-3 hover:bg-gray-50 transition {{ $notification->read_at ? 'opacity-70 bg-white' : 'bg-blue-50/70' }}">
                                         <p class="text-sm font-semibold text-gray-800">{{ $data['title'] ?? 'New Notification' }}</p>
                                         <p class="text-xs text-gray-600 mt-1">{{ $data['message'] ?? '' }}</p>
                                         <p class="text-[10px] text-gray-400 mt-1.5">{{ $notification->created_at->diffForHumans() }}</p>
                                     </a>
                                 @empty
-                                    <p class="px-4 py-6 text-center text-sm text-gray-500">No notifications yet.</p>
+                                    <p id="notif-empty-msg" class="px-4 py-6 text-center text-sm text-gray-500">No notifications yet.</p>
                                 @endforelse
                             </div>
 
@@ -263,6 +263,41 @@
             let lastSeenNotifId = null;
             let hideBannerTimeout = null;
 
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str || '';
+                return div.innerHTML;
+            }
+
+            function prependToDropdown(notif) {
+                const list = document.getElementById('notif-dropdown-list');
+                if (!list || !notif.id) return;
+
+                if (list.querySelector(`[data-notif-id="${CSS.escape(String(notif.id))}"]`)) {
+                    return;
+                }
+
+                const emptyMsg = document.getElementById('notif-empty-msg');
+                if (emptyMsg) emptyMsg.remove();
+
+                const item = document.createElement('a');
+                item.href = notif.url || "{{ route('notifications.index') }}";
+                item.setAttribute('data-notif-id', notif.id);
+                item.className = 'block px-4 py-3 hover:bg-gray-50 transition bg-blue-50/70';
+                item.innerHTML = `
+                    <p class="text-sm font-semibold text-gray-800">${escapeHtml(notif.title || 'New Notification')}</p>
+                    <p class="text-xs text-gray-600 mt-1">${escapeHtml(notif.message || '')}</p>
+                    <p class="text-[10px] text-blue-600 font-medium mt-1.5">Just now</p>
+                `;
+
+                list.prepend(item);
+
+                const children = list.querySelectorAll('a[data-notif-id]');
+                if (children.length > 5) {
+                    children[children.length - 1].remove();
+                }
+            }
+
             function showTopPopUp(notif) {
                 const banner = document.getElementById('top-notif-banner');
                 const link = document.getElementById('top-notif-link');
@@ -277,6 +312,7 @@
                     link.href = notif.url;
                 }
 
+                banner.style.display = 'block';
                 banner.classList.remove('hidden');
                 requestAnimationFrame(() => {
                     banner.classList.remove('opacity-0', '-translate-y-3');
@@ -287,12 +323,25 @@
                 hideBannerTimeout = setTimeout(() => {
                     banner.classList.remove('opacity-100', 'translate-y-0');
                     banner.classList.add('opacity-0', '-translate-y-3');
-                    setTimeout(() => banner.classList.add('hidden'), 300);
+                    setTimeout(() => {
+                        banner.style.display = 'none';
+                        banner.classList.add('hidden');
+                    }, 300);
                 }, 6000);
             }
 
             function updateBellBadge(count) {
                 const dot = document.getElementById('notif-dot');
+                const markAllForm = document.getElementById('mark-all-read-form');
+
+                if (markAllForm) {
+                    if (count > 0) {
+                        markAllForm.classList.remove('hidden');
+                    } else {
+                        markAllForm.classList.add('hidden');
+                    }
+                }
+
                 if (!dot) return;
 
                 if (count > 0) {
@@ -307,7 +356,11 @@
             async function pollNotifications() {
                 try {
                     const res = await fetch("{{ route('notifications.latestUnread') }}", {
-                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json'
+                        },
+                        cache: 'no-store'
                     });
                     if (!res.ok) return;
 
@@ -317,13 +370,15 @@
                     if (data.notification && data.notification.id) {
                         if (lastSeenNotifId === null) {
                             lastSeenNotifId = data.notification.id;
+                            prependToDropdown(data.notification);
                         } else if (data.notification.id !== lastSeenNotifId) {
                             lastSeenNotifId = data.notification.id;
+                            prependToDropdown(data.notification);
                             showTopPopUp(data.notification);
                         }
                     }
                 } catch (err) {
-                    // Tahimik lang kung may pansamantalang network drop
+                    
                 }
             }
 
