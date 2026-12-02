@@ -46,6 +46,27 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllRead'])->name('notifications.markAllRead');
+    Route::get('/notifications/{id}/read', function ($id) {
+        $user = auth()->user();
+
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $notification = $user->notifications()->where('id', $id)->first();
+        $targetUrl = route('notifications.index');
+
+        if ($notification) {
+            $data = is_array($notification->data) ? $notification->data : [];
+            $targetUrl = $data['url'] ?? $targetUrl;
+
+            if (is_null($notification->read_at)) {
+                $notification->markAsRead();
+            }
+        }
+
+        return redirect($targetUrl);
+    })->name('notifications.readAndGo');
     Route::get('/notifications/latest-unread', function () {
         $user = auth()->user();
 

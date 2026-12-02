@@ -128,7 +128,7 @@
                                     @php
                                         $data = is_array($notification->data) ? $notification->data : [];
                                     @endphp
-                                    <a href="{{ $data['url'] ?? route('notifications.index') }}"
+                                    <a href="{{ route('notifications.readAndGo', $notification->id) }}"
                                        data-notif-id="{{ $notification->id }}"
                                        class="block px-4 py-3 hover:bg-gray-50 transition {{ $notification->read_at ? 'opacity-70 bg-white' : 'bg-blue-50/70' }}">
                                         <p class="text-sm font-semibold text-gray-800">{{ $data['title'] ?? 'New Notification' }}</p>
@@ -269,6 +269,13 @@
                 return div.innerHTML;
             }
 
+            function buildReadUrl(notif) {
+                if (notif && notif.id) {
+                    return "{{ url('/notifications') }}/" + encodeURIComponent(notif.id) + "/read";
+                }
+                return (notif && notif.url) ? notif.url : "{{ route('notifications.index') }}";
+            }
+
             function prependToDropdown(notif) {
                 const list = document.getElementById('notif-dropdown-list');
                 if (!list || !notif.id) return;
@@ -281,7 +288,7 @@
                 if (emptyMsg) emptyMsg.remove();
 
                 const item = document.createElement('a');
-                item.href = notif.url || "{{ route('notifications.index') }}";
+                item.href = buildReadUrl(notif);
                 item.setAttribute('data-notif-id', notif.id);
                 item.className = 'block px-4 py-3 hover:bg-gray-50 transition bg-blue-50/70';
                 item.innerHTML = `
@@ -308,8 +315,8 @@
 
                 titleEl.textContent = notif.title || 'Notification';
                 msgEl.textContent = notif.message || '';
-                if (link && notif.url) {
-                    link.href = notif.url;
+                if (link) {
+                    link.href = buildReadUrl(notif);
                 }
 
                 banner.style.display = 'block';
@@ -378,7 +385,7 @@
                         }
                     }
                 } catch (err) {
-                    
+                    // Tahimik lang kung may pansamantalang network drop
                 }
             }
 
