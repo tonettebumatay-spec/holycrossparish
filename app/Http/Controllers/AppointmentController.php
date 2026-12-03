@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Log;
 use Kreait\Firebase\Contract\Messaging;
 use Kreait\Firebase\Messaging\CloudMessage;
 use Kreait\Firebase\Messaging\Notification;
-use App\Events\NewAdminNotification; // ✅ DINAGDAG PARA SA REAL-TIME NOTIFICATION
+use App\Events\NewAdminNotification;
 
 class AppointmentController extends Controller
 {
@@ -163,7 +163,16 @@ class AppointmentController extends Controller
         $record->is_locked = true;
         $record->save();
 
-        // 👇 NOTIFICATION PARA SA CANCELLED 👇
+        // 👇 1. I-SAVE SA DATABASE (Para lumabas sa Notifications Page ng App) 👇
+        if ($record->user) {
+            $record->user->notify(new \App\Notifications\UserBookingNotification(
+                'Booking Cancelled ❌',
+                "Your {$record->service_type} request has been cancelled. Reason: {$record->cancellation_reason}",
+                $record->id
+            ));
+        }
+
+        // 👇 2. FCM PUSH SA PHONE 👇
         if ($record->user && $record->user->fcm_token) {
             $this->sendPushNotification(
                 $record->user->fcm_token,
@@ -192,14 +201,24 @@ class AppointmentController extends Controller
 
         $record->save();
 
-        // 👇 ✅ DINAGDAG: NOTIFICATION PARA SA ADMIN (REAL-TIME POPUP) 👇
+        // ✅ REAL-TIME ADMIN POPUP (Existing)
         event(new NewAdminNotification(
             'Appointment Approved! ✅',
             "Ang appointment ni {$record->user_name} ay naka-schedule na.",
             route('appointments.index')
         ));
 
-        // 👇 NOTIFICATION PARA SA APPROVED (FIREBASE) 👇
+        // 👇 1. I-SAVE SA DATABASE (Para lumabas sa Notifications Page ng App) 👇
+        if ($record->user) {
+            $formattedDate = \Carbon\Carbon::parse($record->appointment_date)->format('M d, Y');
+            $record->user->notify(new \App\Notifications\UserBookingNotification(
+                'Booking Approved! 🎉',
+                "Your {$record->service_type} request for {$formattedDate} has been approved.",
+                $record->id
+            ));
+        }
+
+        // 👇 2. FCM PUSH SA PHONE 👇
         if ($record->user && $record->user->fcm_token) {
             $formattedDate = \Carbon\Carbon::parse($record->appointment_date)->format('M d, Y');
             $this->sendPushNotification(
@@ -376,7 +395,6 @@ class AppointmentController extends Controller
         }
     }
 
-    // 👇 BAGONG FUNCTION PARA SA FIREBASE NOTIFICATION 👇
     private function sendPushNotification($fcmToken, $title, $body)
     {
         try {
