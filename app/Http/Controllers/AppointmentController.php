@@ -163,7 +163,7 @@ class AppointmentController extends Controller
         $record->is_locked = true;
         $record->save();
 
-        // 👇 1. I-SAVE SA DATABASE (Para lumabas sa Notifications Page ng App) 👇
+        // 👇 I-SAVE SA DATABASE 👇
         if ($record->user) {
             $record->user->notify(new \App\Notifications\UserBookingNotification(
                 'Booking Cancelled ❌',
@@ -172,7 +172,7 @@ class AppointmentController extends Controller
             ));
         }
 
-        // 👇 2. FCM PUSH SA PHONE 👇
+        // 👇 FCM PUSH SA PHONE 👇
         if ($record->user && $record->user->fcm_token) {
             $this->sendPushNotification(
                 $record->user->fcm_token,
@@ -201,14 +201,14 @@ class AppointmentController extends Controller
 
         $record->save();
 
-        // ✅ REAL-TIME ADMIN POPUP (Existing)
+        // ✅ REAL-TIME ADMIN POPUP
         event(new NewAdminNotification(
             'Appointment Approved! ✅',
             "Ang appointment ni {$record->user_name} ay naka-schedule na.",
             route('appointments.index')
         ));
 
-        // 👇 1. I-SAVE SA DATABASE (Para lumabas sa Notifications Page ng App) 👇
+        // 👇 I-SAVE SA DATABASE 👇
         if ($record->user) {
             $formattedDate = \Carbon\Carbon::parse($record->appointment_date)->format('M d, Y');
             $record->user->notify(new \App\Notifications\UserBookingNotification(
@@ -218,7 +218,7 @@ class AppointmentController extends Controller
             ));
         }
 
-        // 👇 2. FCM PUSH SA PHONE 👇
+        // 👇 FCM PUSH SA PHONE 👇
         if ($record->user && $record->user->fcm_token) {
             $formattedDate = \Carbon\Carbon::parse($record->appointment_date)->format('M d, Y');
             $this->sendPushNotification(
@@ -254,14 +254,22 @@ class AppointmentController extends Controller
             }
 
             $appointments = $query->orderByDesc('created_at')->get()->map(function ($item) {
+                // 👇 I-FORMAT ANG DATE AT TIME PARA SA APP 👇
+                $formattedDate = $item->appointment_date 
+                    ? \Carbon\Carbon::parse($item->appointment_date)->format('F d, Y') 
+                    : null;
+                $formattedTime = $item->appointment_time 
+                    ? \Carbon\Carbon::parse($item->appointment_time)->format('h:i A') 
+                    : null;
+
                 return [
                     'id' => $item->id,
                     'type' => ucfirst($item->service_type ?? 'Unknown'),
                     'name' => $this->extractName($item),
-                    'appointment_date' => $item->appointment_date,
-                    'appointment_time' => $item->appointment_time,
-                    'scheduled_date' => $item->appointment_date,
-                    'scheduled_time' => $item->appointment_time,
+                    'appointment_date' => $formattedDate,
+                    'appointment_time' => $formattedTime,
+                    'scheduled_date' => $formattedDate,
+                    'scheduled_time' => $formattedTime,
                     'is_scheduled' => !empty($item->appointment_date),
                     'status' => $item->status ?? 'pending',
                     'cancellation_reason' => $item->cancellation_reason,
@@ -304,12 +312,20 @@ class AppointmentController extends Controller
                 ->orderByDesc('updated_at')
                 ->get()
                 ->map(function ($item) {
+                    // 👇 I-FORMAT ANG DATE AT TIME PARA SA APP 👇
+                    $formattedDate = $item->appointment_date 
+                        ? \Carbon\Carbon::parse($item->appointment_date)->format('F d, Y') 
+                        : null;
+                    $formattedTime = $item->appointment_time 
+                        ? \Carbon\Carbon::parse($item->appointment_time)->format('h:i A') 
+                        : null;
+
                     return [
                         'id' => $item->id,
                         'type' => ucfirst($item->service_type ?? 'Unknown'),
                         'name' => $this->extractName($item),
-                        'scheduled_date' => $item->appointment_date,
-                        'scheduled_time' => $item->appointment_time,
+                        'scheduled_date' => $formattedDate,
+                        'scheduled_time' => $formattedTime,
                         'admin_notes' => null,
                         'updated_at' => $item->updated_at
                             ? $item->updated_at->toDateTimeString()
