@@ -2,7 +2,7 @@ FROM php:8.2-apache
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install core dependencies and Node.js
+# Install core dependencies, Node.js, and libsodium
 RUN apt-get update && apt-get install -y --no-install-recommends \
     zip unzip libpq-dev curl git build-essential \
     libz-dev libpng-dev libjpeg-dev libfreetype6-dev \
@@ -12,9 +12,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# Configure PHP extensions (including pgsql for your Postgres connection)
+# ✅ I-install at i-enable ang sodium nang tama
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo_mysql pdo_pgsql pgsql bcmath gd sodium
+    && docker-php-ext-install pdo_mysql pdo_pgsql pgsql bcmath gd sodium \
+    && docker-php-ext-enable sodium
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -24,21 +25,21 @@ RUN a2enmod rewrite
 WORKDIR /var/www/html
 COPY . .
 
-# 🔥 Install symfony/mime before the main composer install to fix file upload validation
+# Install symfony/mime before the main composer install
 RUN composer require symfony/mime --no-interaction --no-scripts
 
 # Adjust Apache Document Root to /public
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/apache2.conf
 
-# ✅ DINAGDAG: Kailangan ito bago mag-build para mabasa ni Vite ang keys
+# Vite Environment Variables
 ARG VITE_PUSHER_APP_KEY
 ARG VITE_PUSHER_APP_CLUSTER
 ENV VITE_PUSHER_APP_KEY=$VITE_PUSHER_APP_KEY
 ENV VITE_PUSHER_APP_CLUSTER=$VITE_PUSHER_APP_CLUSTER
 
-# Final Install
-# --no-scripts prevents artisan from running before the DB is configured
+# Final Install (remove the lock file to force fresh install)
+RUN rm -f composer.lock
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
     && npm install --no-audit --prefer-offline \
     && npm run build
