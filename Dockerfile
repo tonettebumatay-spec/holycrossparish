@@ -6,6 +6,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     zip unzip libpq-dev curl git build-essential \
     libz-dev libpng-dev libjpeg-dev libfreetype6-dev \
+    libsodium-dev \
     && curl -sL https://deb.nodesource.com/setup_20.x | bash - \
     && apt-get install -y --no-install-recommends nodejs \
     && apt-get clean \
@@ -13,7 +14,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Configure PHP extensions (including pgsql for your Postgres connection)
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install pdo_mysql pdo_pgsql pgsql bcmath gd
+    && docker-php-ext-install pdo_mysql pdo_pgsql pgsql bcmath gd sodium
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
