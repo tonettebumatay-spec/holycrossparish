@@ -11,7 +11,7 @@
                     </p>
                 </div>
                 
-                <!-- 👇 BACK BUTTON DITO 👇 -->
+                <!-- Back Button -->
                 <a href="{{ route('dashboard') }}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-gray-200 text-gray-600 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-gray-50 transition shadow-sm self-start md:self-auto">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -19,8 +19,6 @@
                     Back to Dashboard
                 </a>
             </div>
-
-            <!-- (Tinanggal ang Flash Message dito) -->
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 
@@ -33,7 +31,7 @@
                         
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-700 mb-1">Date to Display</label>
-                            <input type="date" name="date_to_display" class="w-full text-sm border-gray-300 rounded-lg focus:ring-purple-500 focus:border-purple-500" required>
+                            <input type="date" name="date_to_display" class="w-full text-sm border-gray-300 rounded-lg focus:ring-[#5D4037] focus:border-[#5D4037]" required>
                             @error('date_to_display')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
@@ -41,7 +39,7 @@
 
                         <div class="mb-4">
                             <label class="block text-sm font-bold text-gray-700 mb-1">Bible Verse</label>
-                            <textarea name="verse_text" rows="4" class="w-full text-sm border-gray-300 rounded-lg focus:ring-purple-500 focus:border-purple-500" placeholder="Type the verse here..." required></textarea>
+                            <textarea name="verse_text" rows="4" class="w-full text-sm border-gray-300 rounded-lg focus:ring-[#5D4037] focus:border-[#5D4037]" placeholder="Type the verse here..." required></textarea>
                             @error('verse_text')
                                 <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                             @enderror
@@ -49,10 +47,10 @@
 
                         <div class="mb-6">
                             <label class="block text-sm font-bold text-gray-700 mb-1">Reference (Optional)</label>
-                            <input type="text" name="reference" class="w-full text-sm border-gray-300 rounded-lg focus:ring-purple-500 focus:border-purple-500" placeholder="e.g. John 3:16">
+                            <input type="text" name="reference" class="w-full text-sm border-gray-300 rounded-lg focus:ring-[#5D4037] focus:border-[#5D4037]" placeholder="e.g. John 3:16">
                         </div>
 
-                        <button type="submit" class="w-full bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 px-4 rounded-lg text-sm transition shadow-md">
+                        <button type="submit" class="w-full bg-[#5D4037] hover:bg-[#4E342E] text-white font-bold py-3 px-4 rounded-lg text-sm transition shadow-md">
                             Add Verse
                         </button>
                     </form>
@@ -75,7 +73,7 @@
                             <tbody class="divide-y divide-gray-100">
                                 @forelse($verses as $verse)
                                     <tr class="hover:bg-gray-50 transition">
-                                        <td class="px-4 py-4 font-bold text-purple-700 whitespace-nowrap">
+                                        <td class="px-4 py-4 font-bold text-[#5D4037] whitespace-nowrap">
                                             {{ $verse->date_to_display->format('M d, Y') }}
                                         </td>
                                         <td class="px-4 py-4 italic text-gray-800">
