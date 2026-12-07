@@ -12,7 +12,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# ✅ I-install at i-enable ang sodium nang tama
+# I-install at i-enable ang sodium nang tama
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo_mysql pdo_pgsql pgsql bcmath gd sodium \
     && docker-php-ext-enable sodium
@@ -25,8 +25,8 @@ RUN a2enmod rewrite
 WORKDIR /var/www/html
 COPY . .
 
-# Install symfony/mime before the main composer install
-RUN composer require symfony/mime --no-interaction --no-scripts
+# 👇 ITO ANG BINAGO NATIN: Nilagyan ng version at --no-update
+RUN composer require symfony/mime:^7.4 --no-interaction --no-scripts --no-update
 
 # Adjust Apache Document Root to /public
 RUN sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/*.conf
