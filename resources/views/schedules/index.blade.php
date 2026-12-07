@@ -12,8 +12,6 @@
         <div class="py-12">
             <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
                 
-                <!-- (Tinanggal ang Flash Message dito) -->
-
                 <div class="flex justify-between mb-6 gap-4">
                     <a href="{{ route('dashboard') }}" class="flex items-center gap-2 px-6 py-3 bg-white border border-gray-200 text-gray-600 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-gray-50 transition-all shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -23,7 +21,8 @@
                     </a>
 
                     <div class="flex items-center gap-3">
-                        <a href="{{ route('admin.bible-verses.index') }}" class="group flex items-center gap-2 px-6 py-3 bg-purple-700 hover:bg-purple-800 text-white rounded-2xl shadow-sm transition-all">
+                        <!-- 👇 PINALITAN ANG PURPLE NG BROWN DITO 👇 -->
+                        <a href="{{ route('admin.bible-verses.index') }}" class="group flex items-center gap-2 px-6 py-3 bg-[#5D4037] hover:bg-[#4E342E] text-white rounded-2xl shadow-sm transition-all">
                             <span class="text-sm font-black uppercase tracking-widest">📖 Bible Verse</span>
                         </a>
 
