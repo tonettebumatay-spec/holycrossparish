@@ -8,7 +8,7 @@
    "require": {
         "php": "^8.2",
         "doctrine/dbal": "^4.4",
-        "kreait/laravel-firebase": "^7.3",
+        "kreait/laravel-firebase": "6.2",
         "laravel/framework": "^12.0",
         "laravel/sanctum": "^4.3",
         "laravel/tinker": "^2.10.1",
