@@ -31,6 +31,12 @@ Route::get('/verify/{type}/{id}', [RecordController::class, 'verify'])->name('re
 // ==================== PUBLIC MARRIAGE BANNS ====================
 Route::get('/banns', [PublicBannController::class, 'index'])->name('banns.public');
 
+// 👇 IDINAGDAG: PRIVACY POLICY ROUTE PARA SA GOOGLE PLAY 👇
+Route::get('/privacy-policy', function () {
+    return view('privacy-policy');
+})->name('privacy.policy');
+// 👆 HANGGANG DITO 👆
+
 // ==================== ✅ PASSWORD RESET (OTP STEP-BY-STEP) ====================
 Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
 Route::post('/forgot-password', [PasswordResetController::class, 'sendOtp'])->name('password.email');
