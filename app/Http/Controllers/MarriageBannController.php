@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Validator;
 class MarriageBannController extends Controller
 {
     /**
-     * Display a listing of banns (Admin).
+- *Display a listing of banns (Admin).
      */
     public function index(Request $request)
     {
@@ -99,6 +99,12 @@ class MarriageBannController extends Controller
 
         return redirect()->route('banns.index')
             ->with('success', 'Marriage banns added successfully!');
+    }
+
+    public function show($id)
+    {
+        $bann = MarriageBann::findOrFail($id);
+        return response()->json($bann);
     }
 
     public function edit($id)
