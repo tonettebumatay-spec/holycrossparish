@@ -109,7 +109,7 @@
 
         <div class="footer">
             <p>© {{ date('Y') }} Holy Cross Parish. All rights reserved.</p>
-            <p>J. Ramos Street 267, Poblacion West, Asingan, Pangasinan</p>
+            <p>2425, Poblacion Alcala Pangasinan</p>
         </div>
     </div>
 </body>
