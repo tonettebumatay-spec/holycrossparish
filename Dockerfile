@@ -1,4 +1,4 @@
-FROM php:8.2-apache
+FROM php:8.3-apache
 
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -38,8 +38,7 @@ ARG VITE_PUSHER_APP_CLUSTER
 ENV VITE_PUSHER_APP_KEY=$VITE_PUSHER_APP_KEY
 ENV VITE_PUSHER_APP_CLUSTER=$VITE_PUSHER_APP_CLUSTER
 
-# Final Install (remove the lock file to force fresh install)
-RUN rm -f composer.lock
+# Final Install (gumagamit na ng composer.lock)
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
     && npm install --no-audit --prefer-offline \
     && npm run build
