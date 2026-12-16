@@ -15,8 +15,6 @@
                 </a>
             </div>
 
-            <!-- (Tinanggal ang Flash Message dito) -->
-
             <!-- Stats -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
@@ -91,6 +89,12 @@
                                     </td>
                                     <td class="px-6 py-4 text-center">
                                         <div class="inline-flex gap-2">
+                                            <button type="button"
+                                                    onclick="openBannView({{ $bann->id }})"
+                                                    class="px-3 py-1 bg-green-100 text-green-700 rounded-lg text-[10px] font-black uppercase hover:bg-green-200">
+                                                View
+                                            </button>
+
                                             <a href="{{ route('banns.edit', $bann->id) }}" class="px-3 py-1 bg-blue-100 text-blue-700 rounded-lg text-[10px] font-black uppercase hover:bg-blue-200">
                                                 Edit
                                             </a>
@@ -117,4 +121,156 @@
             </div>
         </div>
     </div>
+
+    <!-- ================= VIEW BANNS MODAL ================= -->
+    <div id="viewBannModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex items-center justify-between mb-4 border-b pb-3">
+                    <h2 class="text-2xl font-black text-[#4A3728] uppercase tracking-tight">Marriage Banns Details</h2>
+                    <button type="button" onclick="closeBannView()" class="text-gray-400 hover:text-gray-700 text-3xl leading-none">&times;</button>
+                </div>
+
+                <div id="viewBannContent" class="space-y-6 text-sm"></div>
+
+                <div class="mt-6 flex justify-end">
+                    <button type="button" onclick="closeBannView()"
+                            class="px-6 py-2.5 bg-[#4A3728] text-white rounded-full text-xs font-black uppercase tracking-widest hover:bg-[#3a2a1e]">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const bannsData = @json($banns);
+
+        function calcAge(dob) {
+            if (!dob) return '-';
+            const birth = new Date(dob);
+            if (isNaN(birth.getTime())) return '-';
+            const today = new Date();
+            let age = today.getFullYear() - birth.getFullYear();
+            const m = today.getMonth() - birth.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+            return age >= 0 ? age + ' yrs old' : '-';
+        }
+
+        function formatDate(d) {
+            if (!d) return '-';
+            const date = new Date(d);
+            if (isNaN(date.getTime())) return d;
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '-';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function openBannView(id) {
+            const bann = bannsData.find(b => b.id === id);
+            if (!bann) return;
+
+            const content = document.getElementById('viewBannContent');
+
+            const groomPic = bann.groom_picture
+                ? `<img src="/storage/${bann.groom_picture}" class="w-28 h-28 object-cover rounded-xl border shadow-sm" alt="Groom">`
+                : `<div class="w-28 h-28 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 text-xs border">No Photo</div>`;
+
+            const bridePic = bann.bride_picture
+                ? `<img src="/storage/${bann.bride_picture}" class="w-28 h-28 object-cover rounded-xl border shadow-sm" alt="Bride">`
+                : `<div class="w-28 h-28 rounded-xl bg-gray-100 flex items-center justify-center text-gray-400 text-xs border">No Photo</div>`;
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- GROOM -->
+                    <div class="border rounded-2xl p-5 bg-[#FDFBF7]">
+                        <div class="flex items-center gap-4 mb-4">
+                            ${groomPic}
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-amber-600">Groom</p>
+                                <h3 class="text-lg font-black text-[#4A3728]">${escapeHtml(bann.groom_name)}</h3>
+                                <p class="text-xs text-gray-500">${calcAge(bann.groom_dob)}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 text-gray-700">
+                            <p><span class="font-bold">Date of Birth:</span> ${formatDate(bann.groom_dob)}</p>
+                            <p><span class="font-bold">Place of Birth:</span> ${escapeHtml(bann.groom_pob)}</p>
+                            <p><span class="font-bold">Residence:</span> ${escapeHtml(bann.groom_address)}</p>
+                            <p><span class="font-bold">Father:</span> ${escapeHtml(bann.groom_father)}</p>
+                            <p><span class="font-bold">Mother:</span> ${escapeHtml(bann.groom_mother)}</p>
+                        </div>
+                    </div>
+
+                    <!-- BRIDE -->
+                    <div class="border rounded-2xl p-5 bg-[#FDFBF7]">
+                        <div class="flex items-center gap-4 mb-4">
+                            ${bridePic}
+                            <div>
+                                <p class="text-[10px] font-black uppercase tracking-widest text-amber-600">Bride</p>
+                                <h3 class="text-lg font-black text-[#4A3728]">${escapeHtml(bann.bride_name)}</h3>
+                                <p class="text-xs text-gray-500">${calcAge(bann.bride_dob)}</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2 text-gray-700">
+                            <p><span class="font-bold">Date of Birth:</span> ${formatDate(bann.bride_dob)}</p>
+                            <p><span class="font-bold">Place of Birth:</span> ${escapeHtml(bann.bride_pob)}</p>
+                            <p><span class="font-bold">Residence:</span> ${escapeHtml(bann.bride_address)}</p>
+                            <p><span class="font-bold">Father:</span> ${escapeHtml(bann.bride_father)}</p>
+                            <p><span class="font-bold">Mother:</span> ${escapeHtml(bann.bride_mother)}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DATES & STATUS -->
+                <div class="border rounded-2xl p-5 bg-[#F4F1EA]">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-gray-700">
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Wedding Date</p>
+                            <p class="font-bold">${formatDate(bann.wedding_date)}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Banns Date</p>
+                            <p class="font-bold">${formatDate(bann.banns_date)}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Publication</p>
+                            <p class="font-bold">${formatDate(bann.publication_start)} - ${formatDate(bann.publication_end)}</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase tracking-widest text-gray-500">Expires</p>
+                            <p class="font-bold">${formatDate(bann.expires_at)}</p>
+                        </div>
+                    </div>
+                </div>
+
+                ${bann.notes ? `
+                <div class="border rounded-2xl p-5 bg-white">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-2">Notes / Remarks</p>
+                    <p class="text-gray-700 whitespace-pre-line">${escapeHtml(bann.notes)}</p>
+                </div>` : ''}
+            `;
+
+            const modal = document.getElementById('viewBannModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBannView() {
+            const modal = document.getElementById('viewBannModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close on backdrop click
+        document.getElementById('viewBannModal').addEventListener('click', function (e) {
+            if (e.target === this) closeBannView();
+        });
+    </script>
 </x-app-layout>
