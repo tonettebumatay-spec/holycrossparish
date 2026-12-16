@@ -17,13 +17,17 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'phone_number',
-        'reset_otp',              // ✅ IDINAGDAG ITO
-        'reset_otp_expires_at',   // ✅ IDINAGDAG ITO
-    ];
+    'name',
+    'first_name',
+    'middle_name',
+    'last_name',
+    'email',
+    'password',
+    'phone_number',
+    'reset_otp',
+    'reset_otp_expires_at',
+    'fcm_token', // kung nasa User model mo na
+];
 
     /**
      * The attributes that should be hidden for serialization.

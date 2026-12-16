@@ -95,9 +95,13 @@ class OtpController extends Controller
     public function sendRegisterOtp(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
+            'name'         => 'required|string|max:255',
+            'first_name'   => 'nullable|string|max:255',
+            'middle_name'  => 'nullable|string|max:255',
+            'last_name'    => 'nullable|string|max:255',
+            'email'        => 'required|email|unique:users,email',
+            'password'     => 'required|string|min:6',
+            'phone_number' => 'nullable|string|max:30',
         ]);
 
         if ($validator->fails()) {
@@ -137,10 +141,14 @@ class OtpController extends Controller
     public function verifyRegisterOtp(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
-            'otp_code' => 'required|string|size:6',
+            'name'         => 'required|string|max:255',
+            'first_name'   => 'nullable|string|max:255',
+            'middle_name'  => 'nullable|string|max:255',
+            'last_name'    => 'nullable|string|max:255',
+            'email'        => 'required|email|unique:users,email',
+            'password'     => 'required|string|min:6',
+            'phone_number' => 'nullable|string|max:30',
+            'otp_code'     => 'required|string|size:6',
         ]);
 
         if ($validator->fails()) {
@@ -164,7 +172,11 @@ class OtpController extends Controller
         // Create user
         $user = User::create([
             'name' => $request->name,
+            'first_name' => $request->first_name,
+            'middle_name' => $request->middle_name,
+            'last_name' => $request->last_name,
             'email' => $request->email,
+            'phone_number' => $request->phone_number,
             'password' => bcrypt($request->password),
             'email_verified_at' => now(),
         ]);
