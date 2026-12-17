@@ -18,7 +18,7 @@
         
         @if(strtolower(request('category')) === 'baptism')
             
-            <div class="w-full bg-[#242b35] text-black text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
+            <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 ADD BAPTISMAL RECORD
             </div>
 
@@ -38,7 +38,7 @@
                 <input type="hidden" name="category" value="Baptism">
                 <input type="hidden" name="book_number" value="{{ request('book_number') }}">
 
-                <!-- I. REGISTRY REFERENCES -->
+                <!-- REGISTRY REFERENCES -->
                 <div class="bg-gray-50 p-5 rounded-sm border border-gray-200">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
@@ -56,7 +56,7 @@
                     </div>
                 </div>
 
-               <!-- I. BAPTISMAL INFORMATION -->
+                <!-- I. BAPTISMAL INFORMATION -->
                 <div>
                     <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">I. BAPTISMAL INFORMATION</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -64,34 +64,47 @@
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Baptism</label>
                             <input type="date" name="baptism_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
+                    </div>
+                </div>
+
+                <!-- II. CHILD'S INFORMATION -->
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. CHILD'S INFORMATION</h3>
+                    <div class="grid grid-cols-1 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Child</label>
-                            <input type="text" name="candidate_name" placeholder="First Name M.I. Surname" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name and Surname</label>
+                            <input type="text" name="candidate_name" placeholder="Name and Surname" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
-                <!-- II. BIRTH DETAILS -->
+                <!-- III. BIRTH DETAILS -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. BIRTH DETAILS</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. BIRTH DETAILS</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Birth</label>
                             <input type="date" name="birth_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Birth</label>
-                            <input type="text" name="birth_place" placeholder="City/Municipality, Province" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
+                            <select name="legitimacy" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                                <option value="Legitimate">Legitimate</option>
+                                <option value="Illegitimate">Illegitimate</option>
+                                <option value="Civil">Civil</option>
+                                <option value="Aglipayan">Aglipayan</option>
+                                <option value="Natural">Natural</option>
+                            </select>
                         </div>
                     </div>
                 </div>
 
-                <!-- III. PARENTS' INFORMATION -->
+                <!-- IV. PARENTS' INFORMATION -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. PARENTS' INFORMATION</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">IV. PARENTS' INFORMATION</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Name & Surname</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Name and Surname</label>
                             <input type="text" name="father_name" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
@@ -99,7 +112,7 @@
                             <input type="text" name="father_birthplace" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Name & Surname</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Name and Surname</label>
                             <input type="text" name="mother_name" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
@@ -107,32 +120,44 @@
                             <input type="text" name="mother_birthplace" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
-                            <select name="legitimacy" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                                <option value="Legitimate">Legitimate (Leg.)</option>
-                                <option value="Natural">Natural (Nat.)</option>
-                            </select>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
+                            <input type="text" name="residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
-                <!-- IV. SPONSORS & MINISTER -->
+                <!-- V. SPONSORS -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">IV. SPONSORS & MINISTER</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">V. SPONSORS</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather (Name & Residence)</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
                             <input type="text" name="godfather" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother (Name & Residence)</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
+                            <input type="text" name="godfather_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
                             <input type="text" name="godmother" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
+                            <input type="text" name="godmother_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VI. NAME OF MINISTER & REMARKS -->
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">VI. NAME OF MINISTER</h3>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
                             <input type="text" name="minister_name" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
                             <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks..."></textarea>
                         </div>
@@ -140,7 +165,7 @@
                 </div>
 
                 <div class="pt-6 flex flex-col items-center justify-center space-y-4 border-t border-gray-200">
-                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-black text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
+                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-white text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
                         SAVE RECORD TO BAPTISM BOOK
                     </button>
                     <a href="{{ route('records.index', ['category' => request('category'), 'book_number' => request('book_number')]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
@@ -151,7 +176,7 @@
 
         @elseif(strtolower(request('category')) === 'communion')
 
-            <div class="w-full bg-[#242b35] text-black text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
+            <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 ADD HOLY COMMUNION RECORD
             </div>
 
@@ -160,7 +185,7 @@
                 <input type="hidden" name="category" value="Communion">
                 <input type="hidden" name="book_number" value="{{ request('book_number', 1) }}">
 
-                <!-- I. REGISTRY REFERENCES -->
+                <!-- REGISTRY REFERENCES -->
                 <div class="bg-gray-50 p-5 rounded-sm border border-gray-200">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
@@ -221,7 +246,7 @@
                 </div>
 
                 <div class="pt-6 flex flex-col items-center justify-center space-y-4 border-t border-gray-200">
-                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-black text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
+                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-white text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
                         SAVE RECORD TO COMMUNION BOOK
                     </button>
                     <a href="{{ route('records.index', ['category' => request('category'), 'book_number' => request('book_number')]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
@@ -232,7 +257,7 @@
 
         @elseif(strtolower(request('category')) === 'confirmation')
 
-            <div class="w-full bg-[#242b35] text-black text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
+            <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 ADD CONFIRMATION RECORD
             </div>
 
@@ -241,7 +266,7 @@
                 <input type="hidden" name="category" value="Confirmation">
                 <input type="hidden" name="book_number" value="{{ request('book_number', 1) }}">
 
-                <!-- I. REGISTRY REFERENCES -->
+                <!-- REGISTRY REFERENCES -->
                 <div class="bg-gray-50 p-5 rounded-sm border border-gray-200">
                     <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
                         <div>
@@ -325,7 +350,7 @@
                 </div>
 
                 <div class="pt-6 flex flex-col items-center justify-center space-y-4 border-t border-gray-200">
-                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-black text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
+                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-white text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
                         SAVE RECORD TO CONFIRMATION BOOK
                     </button>
                     <a href="{{ route('records.index', ['category' => request('category'), 'book_number' => request('book_number')]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
@@ -336,7 +361,7 @@
 
         @elseif(strtolower(request('category')) === 'wedding')
 
-            <div class="w-full bg-[#242b35] text-black text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
+            <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 ADD WEDDING RECORD
             </div>
 
@@ -345,7 +370,7 @@
                 <input type="hidden" name="category" value="Wedding">
                 <input type="hidden" name="book_number" value="{{ request('book_number', 1) }}">
 
-                <!-- I. REGISTRY REFERENCES -->
+                <!-- REGISTRY REFERENCES -->
                 <div class="bg-gray-50 p-5 rounded-sm border border-gray-200">
                     <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
                         <div>
@@ -449,7 +474,7 @@
                 </div>
 
                 <div class="pt-6 flex flex-col items-center justify-center space-y-4 border-t border-gray-200">
-                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-black text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
+                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-white text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
                         SAVE RECORD TO WEDDING BOOK
                     </button>
                     <a href="{{ route('records.index', ['category' => request('category'), 'book_number' => request('book_number')]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
@@ -460,7 +485,7 @@
 
         @elseif(strtolower(request('category')) === 'funeral')
 
-            <div class="w-full bg-[#242b35] text-black text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
+            <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 ADD FUNERAL RECORD
             </div>
 
@@ -469,7 +494,7 @@
                 <input type="hidden" name="category" value="Funeral">
                 <input type="hidden" name="book_number" value="{{ request('book_number') }}">
 
-                <!-- I. REGISTRY REFERENCES -->
+                <!-- REGISTRY REFERENCES -->
                 <div class="bg-gray-50 p-5 rounded-sm border border-gray-200">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div>
@@ -569,7 +594,7 @@
                 </div>
 
                 <div class="pt-6 flex flex-col items-center justify-center space-y-4 border-t border-gray-200">
-                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-black text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
+                    <button type="submit" class="w-full md:w-auto bg-[#242b35] hover:bg-slate-800 text-white text-xs font-bold tracking-[0.2em] uppercase px-12 py-3.5 rounded shadow-sm transition-all duration-200">
                         SAVE RECORD TO FUNERAL BOOK
                     </button>
                     <a href="{{ route('records.index', ['category' => request('category'), 'book_number' => request('book_number')]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">

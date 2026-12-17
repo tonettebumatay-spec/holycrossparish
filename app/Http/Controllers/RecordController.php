@@ -280,12 +280,14 @@ class RecordController extends Controller
             $rules['candidate_name'] = 'required|string';
             $rules['birth_date'] = 'required|date';
             $rules['baptism_date'] = 'required|date';
-            $rules['birth_place'] = 'required|string';
+            $rules['birth_place'] = 'nullable|string'; // Tinanggal sa form
             $rules['father_name'] = 'required|string';
             $rules['mother_name'] = 'required|string';
             $rules['minister_name'] = 'required|string';
-            $rules['legitimacy'] = 'required|string|in:Legitimate,Natural'; 
+            $rules['legitimacy'] = 'required|string|in:Legitimate,Illegitimate,Civil,Aglipayan,Natural';
             $rules['residence'] = 'nullable|string';
+            $rules['godfather_residence'] = 'nullable|string|max:255';
+            $rules['godmother_residence'] = 'nullable|string|max:255';
         } else {
             $rules['legitimacy'] = 'nullable|string';
         }
@@ -327,11 +329,26 @@ class RecordController extends Controller
                 ]);
             }
 
+            // Pagsamahin ang godfather/godmother residence sa existing fields (kung walang hiwalay na columns sa DB)
+            $godfather = trim((string) $request->input('godfather'));
+            $godfatherRes = trim((string) $request->input('godfather_residence'));
+            if ($godfatherRes !== '') {
+                $godfather = trim($godfather . ($godfather !== '' ? ' — ' : '') . $godfatherRes);
+            }
+
+            $godmother = trim((string) $request->input('godmother'));
+            $godmotherRes = trim((string) $request->input('godmother_residence'));
+            if ($godmotherRes !== '') {
+                $godmother = trim($godmother . ($godmother !== '' ? ' — ' : '') . $godmotherRes);
+            }
+
             $request->merge([
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'mother_maiden_name' => $request->input('mother_name'),
                 'residence' => $request->input('residence') ?: 'N/A',
+                'godfather' => $godfather,
+                'godmother' => $godmother,
             ]);
         }
 
