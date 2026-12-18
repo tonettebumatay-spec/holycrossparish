@@ -88,6 +88,11 @@
                                             VIEW
                                         </a>
 
+                                        <a href="{{ route('records.edit', ['category' => 'funeral', 'id' => $record->id, 'book_number' => $bookNumber]) }}" 
+                                           class="text-blue-600 hover:text-blue-800 font-black text-xs uppercase tracking-wider transition">
+                                            EDIT
+                                        </a>
+
                                         <form action="{{ route('records.destroy', ['id' => $record->id, 'category' => 'funeral', 'book_number' => $bookNumber]) }}" 
                                               method="POST" 
                                               onsubmit="return confirm('Are you sure you want to delete this funeral record?');" 

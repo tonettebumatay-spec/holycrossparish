@@ -59,6 +59,9 @@
                                     <a href="{{ route('records.communion.show', $record->id) }}" 
                                        class="text-[10px] font-black uppercase text-[#7c2d12] hover:underline">View</a>
 
+                                    <a href="{{ route('records.edit', ['category' => 'communion', 'id' => $record->id, 'book_number' => $bookNumber]) }}" 
+                                       class="text-[10px] font-black uppercase text-blue-600 hover:underline">Edit</a>
+
                                     <form action="{{ route('records.destroy', ['id' => $record->id, 'category' => 'communion', 'book_number' => $bookNumber]) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?')">
                                         @csrf 
                                         @method('DELETE')

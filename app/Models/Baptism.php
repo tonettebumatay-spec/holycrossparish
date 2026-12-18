@@ -14,6 +14,7 @@ class Baptism extends Model
         'page_number',
         'line_number',
         'first_name',
+        'middle_name',
         'last_name',
         'legitimacy',
         'birth_date',

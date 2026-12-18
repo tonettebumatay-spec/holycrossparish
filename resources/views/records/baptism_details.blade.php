@@ -19,7 +19,6 @@
                 <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">BAPTISM — BOOK {{ $bookNumber }}</p>
             </div>
 
-            <!-- Client-side Search Bar (Centered, pareho sa Wedding) -->
             <div class="flex justify-center mb-4">
                 <div class="relative flex items-center gap-3">
                     <input type="text" id="record-search" placeholder="Search baptism records by name or BK/PG/LN..."
@@ -41,12 +40,16 @@
                     <tbody class="divide-y divide-gray-100" id="record-tbody">
                         @forelse($records as $record)
                             <tr class="hover:bg-gray-50 transition italic record-row"
-                                data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}">
+                                data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}">
                                 <td class="px-6 py-4 text-xs font-bold text-gray-700">
                                     {{ $record->book_number }}/{{ $record->page_number }}/{{ $record->line_number }}
                                 </td>
                                 <td class="px-6 py-4">
-                                    <div class="text-sm font-black text-gray-900 uppercase">{{ $record->first_name }} {{ $record->last_name }}</div>
+                                    <div class="text-sm font-black text-gray-900 uppercase">
+                                        {{ $record->first_name }}
+                                        @if($record->middle_name) {{ $record->middle_name }} @endif
+                                        {{ $record->last_name }}
+                                    </div>
                                     <div class="text-[10px] font-bold text-blue-600 uppercase">{{ $record->legitimacy }}</div>
                                 </td>
                                 <td class="px-6 py-4 text-xs text-gray-600">
@@ -62,6 +65,11 @@
                                         <a href="{{ route('records.baptism.show', $record->id) }}" 
                                            class="text-[#3E2723] hover:text-black font-black text-xs uppercase tracking-wider transition">
                                             VIEW
+                                        </a>
+
+                                        <a href="{{ route('records.edit', ['category' => 'baptism', 'id' => $record->id, 'book_number' => $bookNumber]) }}" 
+                                           class="text-blue-600 hover:text-blue-800 font-black text-xs uppercase tracking-wider transition">
+                                            EDIT
                                         </a>
 
                                         <form action="{{ route('records.destroy', $record->id) }}" 

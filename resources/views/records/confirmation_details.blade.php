@@ -68,6 +68,10 @@
                                        class="text-[10px] font-black uppercase text-[#1a202c] hover:underline">
                                         VIEW
                                     </a>
+                                    <a href="{{ route('records.edit', ['category' => 'confirmation', 'id' => $record->id, 'book_number' => $bookNumber]) }}" 
+                                       class="text-[10px] font-black uppercase text-blue-600 hover:underline">
+                                        EDIT
+                                    </a>
                                     <form action="{{ route('records.destroy', ['id' => $record->id, 'category' => 'confirmation']) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?')">
                                         @csrf
                                         @method('DELETE')

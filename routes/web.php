@@ -121,6 +121,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/records/create', [RecordController::class, 'create'])->name('records.create');
     Route::post('/records', [RecordController::class, 'store'])->name('records.store');
     Route::get('/records/{category}/{id}/edit', [RecordController::class, 'edit'])->name('records.edit');
+    Route::put('/records/{id}', [RecordController::class, 'update'])->name('records.update');
     Route::delete('/records/{id}', [RecordController::class, 'destroy'])->name('records.destroy');
     
     Route::get('/records/baptism/{id}', [RecordController::class, 'showBaptism'])->name('records.baptism.show');

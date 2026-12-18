@@ -131,7 +131,7 @@ class RecordController extends Controller
                 ->limit(50)->get()->map(function ($item) use ($type) {
                 $name = match (strtolower($type)) {
                     'baptism', 'communion', 'confirmation' =>
-                        trim(($item->first_name ?? '') . ' ' . ($item->last_name ?? '')) ?: 'N/A',
+                        trim(($item->first_name ?? '') . ' ' . ($item->middle_name ?? '') . ' ' . ($item->last_name ?? '')) ?: 'N/A',
                     'wedding' =>
                         trim(($item->groom_name ?? '') . ' & ' . ($item->bride_name ?? '')) ?: 'N/A',
                     'funeral' =>
@@ -154,7 +154,7 @@ class RecordController extends Controller
         if ($normalized && in_array($normalized, $allowedCategories)) {
             $results = match ($normalized) {
                 'baptism' => $searchIn(Baptism::class, 'baptism', [
-                    'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
+                    'first_name', 'middle_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
                 ]),
                 'communion' => $searchIn(Communion::class, 'communion', [
                     'first_name', 'last_name',
@@ -172,7 +172,7 @@ class RecordController extends Controller
         } else {
             $results = collect()
                 ->merge($searchIn(Baptism::class, 'baptism', [
-                    'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
+                    'first_name', 'middle_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
                 ]))
                 ->merge($searchIn(Communion::class, 'communion', [
                     'first_name', 'last_name',
@@ -217,7 +217,7 @@ class RecordController extends Controller
 
             $name = match (strtolower($type)) {
                 'baptism', 'communion', 'confirmation' =>
-                    trim(($record->first_name ?? '') . ' ' . ($record->last_name ?? '')) ?: 'N/A',
+                    trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '')) ?: 'N/A',
                 'wedding' =>
                     trim(($record->groom_name ?? '') . ' & ' . ($record->bride_name ?? '')) ?: 'N/A',
                 'funeral' =>
@@ -259,9 +259,12 @@ class RecordController extends Controller
         return view('records.show', compact('record', 'category'));
     }
 
-    public function edit($id, Request $request)
+    /**
+     * Show the form for editing the specified record.
+     * Route: /records/{category}/{id}/edit
+     */
+    public function edit($category, $id, Request $request)
     {
-        $category = $request->query('category', 'baptism');
         $book_number = $request->query('book_number', 1);
         $record = $this->resolveModel($category)->findOrFail($id);
         
@@ -358,7 +361,19 @@ class RecordController extends Controller
             $parts = preg_split('/\s+/', $candidateName);
 
             $firstName = $parts[0] ?? null;
-            $lastName = count($parts) ? $parts[count($parts) - 1] : null;
+            $middleName = null;
+            $lastName = null;
+
+            if (count($parts) === 1) {
+                $firstName = $parts[0];
+            } elseif (count($parts) === 2) {
+                $firstName = $parts[0];
+                $lastName = $parts[1];
+            } else {
+                $firstName = $parts[0];
+                $lastName = $parts[count($parts) - 1];
+                $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
+            }
 
             if (!$firstName || !$lastName) {
                 $request->validate([
@@ -399,6 +414,7 @@ class RecordController extends Controller
 
             $request->merge([
                 'first_name' => $firstName,
+                'middle_name' => $middleName,
                 'last_name' => $lastName,
                 'mother_maiden_name' => $request->input('mother_name'),
                 'residence' => $request->input('residence') ?: 'N/A',
