@@ -14,9 +14,6 @@ use Illuminate\Support\Facades\Schema;
 
 class RecordController extends Controller
 {
-    /**
-     * Display the list of record categories (Books) or dynamic listings.
-     */
     public function index(Request $request)
     {
         $category = $request->query('category');
@@ -65,18 +62,13 @@ class RecordController extends Controller
         return view('records.index', compact('books'));
     }
 
-    /**
-     * Search records by name across one or all sacrament tables.
-     * Optional ?category=baptism limits the search to a specific sacrament.
-     */
     public function search(Request $request)
     {
         $query = trim((string) $request->input('q'));
-        $category = $request->input('category'); // optional filter
+        $category = $request->input('category');
 
         $results = collect();
 
-        // If no query, return empty results page
         if ($query === '') {
             return view('records.search_results', [
                 'query' => '',
@@ -85,7 +77,6 @@ class RecordController extends Controller
             ]);
         }
 
-        // Normalize category
         $normalized = strtolower(trim((string) $category));
         $allowedCategories = ['baptism', 'communion', 'confirmation', 'wedding', 'funeral'];
 
@@ -97,7 +88,6 @@ class RecordController extends Controller
                 }
             });
             return $q->orderByDesc('id')->limit(50)->get()->map(function ($item) use ($type) {
-                // Build display name per sacrament
                 $name = match (strtolower($type)) {
                     'baptism', 'communion', 'confirmation' =>
                         trim(($item->first_name ?? '') . ' ' . ($item->last_name ?? '')) ?: 'N/A',
@@ -120,9 +110,7 @@ class RecordController extends Controller
             });
         };
 
-        // Decide which tables to search
         if ($normalized && in_array($normalized, $allowedCategories)) {
-            // Per-sacrament search
             $results = match ($normalized) {
                 'baptism' => $searchIn(Baptism::class, 'baptism', [
                     'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
@@ -141,7 +129,6 @@ class RecordController extends Controller
                 ]),
             };
         } else {
-            // All sacraments — search everything
             $results = collect()
                 ->merge($searchIn(Baptism::class, 'baptism', [
                     'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
@@ -167,9 +154,6 @@ class RecordController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new record.
-     */
     public function create(Request $request)
     {
         $category = $request->query('category', 'Baptism');
@@ -178,7 +162,6 @@ class RecordController extends Controller
         return view('records.create', compact('category', 'book_number'));
     }
 
-    // --- Certificate View Methods ---
     public function showBaptism($id) { return view('records.baptism_certificate', ['record' => Baptism::findOrFail($id)]); }
     public function showCommunion($id) { return view('records.communion_certificate', ['record' => Communion::findOrFail($id)]); }
     public function showConfirmation($id) { return view('records.confirmation_certificate', ['record' => Confirmation::findOrFail($id)]); }
@@ -280,7 +263,7 @@ class RecordController extends Controller
             $rules['candidate_name'] = 'required|string';
             $rules['birth_date'] = 'required|date';
             $rules['baptism_date'] = 'required|date';
-            $rules['birth_place'] = 'nullable|string'; // Tinanggal sa form
+            $rules['birth_place'] = 'nullable|string';
             $rules['father_name'] = 'required|string';
             $rules['mother_name'] = 'required|string';
             $rules['minister_name'] = 'required|string';
@@ -288,6 +271,38 @@ class RecordController extends Controller
             $rules['residence'] = 'nullable|string';
             $rules['godfather_residence'] = 'nullable|string|max:255';
             $rules['godmother_residence'] = 'nullable|string|max:255';
+        } elseif ($category === 'confirmation') {
+            $rules['candidate_name'] = 'required|string';
+            $rules['age'] = 'required|integer';
+            $rules['mother_name'] = 'required|string';
+            $rules['minister_name'] = 'required|string';
+            $rules['place_of_baptism'] = 'nullable|string';
+            $rules['parish_name'] = 'nullable|string';
+            $rules['godfather_name'] = 'nullable|string';
+            $rules['godfather_residence'] = 'nullable|string';
+            $rules['godmother_name'] = 'nullable|string';
+            $rules['godmother_residence'] = 'nullable|string';
+            $rules['remarks'] = 'nullable|string';
+            $rules['legitimacy'] = 'nullable|string';
+        } elseif ($category === 'wedding') {
+            $rules['groom_name'] = 'required|string';
+            $rules['groom_age'] = 'required|integer';
+            $rules['bride_name'] = 'required|string';
+            $rules['bride_age'] = 'required|integer';
+            $rules['minister_name'] = 'required|string';
+            $rules['groom_birthplace'] = 'nullable|string';
+            $rules['bride_birthplace'] = 'nullable|string';
+            $rules['witness1_name'] = 'nullable|string';
+            $rules['witness1_residence'] = 'nullable|string';
+            $rules['witness2_name'] = 'nullable|string';
+            $rules['witness2_residence'] = 'nullable|string';
+            $rules['remarks'] = 'nullable|string';
+            $rules['legitimacy'] = 'nullable|string';
+        } elseif ($category === 'funeral') {
+            $rules['deceased_name'] = 'required|string';
+            $rules['death_date'] = 'required|date';
+            $rules['burial_date'] = 'required|date';
+            $rules['legitimacy'] = 'nullable|string';
         } else {
             $rules['legitimacy'] = 'nullable|string';
         }
@@ -329,7 +344,6 @@ class RecordController extends Controller
                 ]);
             }
 
-            // Pagsamahin ang godfather/godmother residence sa existing fields (kung walang hiwalay na columns sa DB)
             $godfather = trim((string) $request->input('godfather'));
             $godfatherRes = trim((string) $request->input('godfather_residence'));
             if ($godfatherRes !== '') {
@@ -352,13 +366,25 @@ class RecordController extends Controller
             ]);
         }
 
-        if ($category === 'funeral') {
-            $firstName  = trim((string) $request->input('first_name'));
-            $middleName = trim((string) $request->input('middle_name'));
-            $lastName   = trim((string) $request->input('last_name'));
+        if ($category === 'confirmation') {
+            $candidateName = trim((string) $request->input('candidate_name'));
+            $parts = preg_split('/\s+/', $candidateName);
+            $firstName = $parts[0] ?? null;
+            $lastName = count($parts) ? $parts[count($parts) - 1] : null;
 
-            $deceasedName = trim(preg_replace('/\s+/', ' ', "{$firstName} {$middleName} {$lastName}"));
-            if (empty($deceasedName)) {
+            $request->merge([
+                'first_name' => $firstName,
+                'last_name' => $lastName,
+                'sponsors' => trim(
+                    ($request->input('godfather_name') ?? '') .
+                    ($request->input('godmother_name') ? ' & ' . $request->input('godmother_name') : '')
+                ),
+            ]);
+        }
+
+        if ($category === 'funeral') {
+            $deceasedName = trim((string) $request->input('deceased_name'));
+            if ($deceasedName === '') {
                 $deceasedName = 'N/A';
             }
 
@@ -369,10 +395,6 @@ class RecordController extends Controller
                 'cemetery_name'  => $request->input('burial_place'),
                 'residence'      => $request->input('residence') ?: 'N/A',
             ]);
-        }
-
-        if ($category === 'confirmation' && $request->has('sponsor_name')) {
-            $request->merge(['sponsors' => $request->input('sponsor_name')]);
         }
 
         if ($category === 'wedding' && $request->has('minister_name')) {

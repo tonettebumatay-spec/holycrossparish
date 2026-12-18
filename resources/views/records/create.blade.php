@@ -286,65 +286,88 @@
                             <input type="text" name="year" placeholder="e.g. 2026" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Month & Day</label>
+                            <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Month & Day of Confirmation</label>
                             <input type="text" name="month_day" placeholder="e.g. May 21" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
-                <!-- I. CONFIRMAND INFORMATION -->
+                <!-- I. CHILD'S INFORMATION -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">I. CONFIRMAND INFORMATION</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">I. CHILD'S INFORMATION</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">First Name</label>
-                            <input type="text" name="first_name" required placeholder="First Name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Names and Surname</label>
+                            <input type="text" name="candidate_name" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Last Name</label>
-                            <input type="text" name="last_name" required placeholder="Last Name / Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Baptism</label>
+                            <input type="text" name="place_of_baptism" placeholder="Parish Church, Town/City" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
                             <input type="number" name="age" required placeholder="Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div class="md:col-span-3">
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace</label>
-                            <input type="text" name="birthplace" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Parish</label>
+                            <input type="text" name="parish_name" placeholder="Name of Parish" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
-                <!-- II. PARENTS' INFORMATION -->
+                <!-- II. PARENT'S INFORMATION -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. PARENTS' INFORMATION</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. PARENT'S INFORMATION</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Full Name</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Name and Surname</label>
                             <input type="text" name="father_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Full Name (Maiden)</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Name and Surname</label>
                             <input type="text" name="mother_name" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Parents' Residence</label>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
                             <input type="text" name="parents_residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
-                <!-- III. CHURCH DETAILS -->
+                <!-- III. SPONSORS -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. CHURCH DETAILS</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. SPONSORS <span class="text-xs font-normal text-gray-500">(Nullable Names and Residence)</span></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
+                            <input type="text" name="godfather_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
+                            <input type="text" name="godfather_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
+                            <input type="text" name="godmother_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
+                            <input type="text" name="godmother_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IV. NAME OF MINISTER & REMARKS -->
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">IV. NAME OF MINISTER</h3>
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister (Bishop / Priest)</label>
                             <input type="text" name="minister_name" placeholder="Most Rev. / Rev. Fr. Name" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Sponsor Name</label>
-                            <input type="text" name="sponsor_name" placeholder="Name of Sponsor / Godparent" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks..."></textarea>
                         </div>
                     </div>
                 </div>
@@ -405,6 +428,10 @@
                             <input type="text" name="groom_name" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace (Contracting Party)</label>
+                            <input type="text" name="groom_birthplace" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
                             <input type="number" name="groom_age" required placeholder="Groom's Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
@@ -412,17 +439,13 @@
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
                             <input type="text" name="groom_status" placeholder="Single / Widower" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
                             <input type="text" name="groom_residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div>
+                        <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Parents</label>
                             <input type="text" name="groom_parents" placeholder="Father & Mother Names" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Parents' Residence</label>
-                            <input type="text" name="groom_parents_residence" placeholder="Parents' Residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -436,6 +459,10 @@
                             <input type="text" name="bride_name" required placeholder="First Name M.I. Maiden Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace (Contracting Party)</label>
+                            <input type="text" name="bride_birthplace" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
                             <input type="number" name="bride_age" required placeholder="Bride's Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
@@ -443,24 +470,43 @@
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
                             <input type="text" name="bride_status" placeholder="Single / Widow" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
                             <input type="text" name="bride_residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div>
+                        <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Parents</label>
                             <input type="text" name="bride_parents" placeholder="Father & Mother Names" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Parents' Residence</label>
-                            <input type="text" name="bride_parents_residence" placeholder="Parents' Residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
-                <!-- III. MINISTER & REMARKS -->
+                <!-- III. WITNESSES -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. MINISTER & REMARKS</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. WITNESSES</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Witness Name and Surname</label>
+                            <input type="text" name="witness1_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Witness 1)</label>
+                            <input type="text" name="witness1_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Witness Name and Surname</label>
+                            <input type="text" name="witness2_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Witness 2)</label>
+                            <input type="text" name="witness2_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IV. MINISTER & REMARKS -->
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">IV. MINISTER & REMARKS</h3>
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
@@ -518,15 +564,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Deceased</label>
-                            <div class="grid grid-cols-3 gap-3">
-                                <input type="text" name="first_name" placeholder="First Name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                                <input type="text" name="middle_name" placeholder="M.I" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                                <input type="text" name="last_name" placeholder="Surname" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                            </div>
+                            <input type="text" name="deceased_name" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age at Death</label>
-                           <input type="number" name="age" placeholder="Years Old" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="age" placeholder="Years Old" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
@@ -534,9 +576,10 @@
                                 <option value="Single">Single</option>
                                 <option value="Married">Married</option>
                                 <option value="Widowed">Widowed</option>
+                                <option value="Child">Child</option>
                             </select>
                         </div>
-                        <div>
+                        <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Spouse Name (if married)</label>
                             <input type="text" name="spouse_name" placeholder="Name of spouse" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
@@ -580,11 +623,10 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Received Sacraments?</label>
-
-<select name="sacraments_received" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-    <option value="0">Not able to receive Sacraments</option>
-    <option value="1">Received Sacraments before death</option>
-</select>
+                            <select name="sacraments_received" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                                <option value="0">Not able to receive Sacraments</option>
+                                <option value="1">Received Sacraments before death</option>
+                            </select>
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
