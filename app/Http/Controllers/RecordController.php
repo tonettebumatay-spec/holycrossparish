@@ -14,6 +14,9 @@ use Illuminate\Support\Facades\Schema;
 
 class RecordController extends Controller
 {
+    /**
+     * Display the list of record categories (Books) or dynamic listings.
+     */
     public function index(Request $request)
     {
         $category = $request->query('category');
@@ -24,11 +27,41 @@ class RecordController extends Controller
             $records = collect(); 
 
             switch (strtolower($category)) {
-                case 'baptism':     $records = Baptism::where('book_number', $book_number)->get(); break;
-                case 'communion':   $records = Communion::where('book_number', $book_number)->get(); break;
-                case 'confirmation': $records = Confirmation::where('book_number', $book_number)->get(); break;
-                case 'wedding':     $records = Wedding::where('book_number', $book_number)->get(); break;
-                case 'funeral':     $records = Funeral::where('book_number', $book_number)->get(); break;
+                case 'baptism':
+                    $records = Baptism::where('book_number', $book_number)
+                        ->orderBy('page_number', 'asc')
+                        ->orderBy('line_number', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+                    break;
+                case 'communion':
+                    $records = Communion::where('book_number', $book_number)
+                        ->orderBy('page_number', 'asc')
+                        ->orderBy('line_number', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+                    break;
+                case 'confirmation':
+                    $records = Confirmation::where('book_number', $book_number)
+                        ->orderBy('page_number', 'asc')
+                        ->orderBy('line_number', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+                    break;
+                case 'wedding':
+                    $records = Wedding::where('book_number', $book_number)
+                        ->orderBy('page_number', 'asc')
+                        ->orderBy('line_number', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+                    break;
+                case 'funeral':
+                    $records = Funeral::where('book_number', $book_number)
+                        ->orderBy('page_number', 'asc')
+                        ->orderBy('line_number', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+                    break;
             }
 
             $viewName = 'records.' . strtolower($category) . '_details';
@@ -62,13 +95,18 @@ class RecordController extends Controller
         return view('records.index', compact('books'));
     }
 
+    /**
+     * Search records by name across one or all sacrament tables.
+     * Optional ?category=baptism limits the search to a specific sacrament.
+     */
     public function search(Request $request)
     {
         $query = trim((string) $request->input('q'));
-        $category = $request->input('category');
+        $category = $request->input('category'); // optional filter
 
         $results = collect();
 
+        // If no query, return empty results page
         if ($query === '') {
             return view('records.search_results', [
                 'query' => '',
@@ -77,6 +115,7 @@ class RecordController extends Controller
             ]);
         }
 
+        // Normalize category
         $normalized = strtolower(trim((string) $category));
         $allowedCategories = ['baptism', 'communion', 'confirmation', 'wedding', 'funeral'];
 
@@ -87,7 +126,12 @@ class RecordController extends Controller
                     $w->orWhere($field, 'LIKE', "%{$query}%");
                 }
             });
-            return $q->orderByDesc('id')->limit(50)->get()->map(function ($item) use ($type) {
+            return $q->orderBy('book_number', 'asc')
+                ->orderBy('page_number', 'asc')
+                ->orderBy('line_number', 'asc')
+                ->orderBy('id', 'asc')
+                ->limit(50)->get()->map(function ($item) use ($type) {
+                // Build display name per sacrament
                 $name = match (strtolower($type)) {
                     'baptism', 'communion', 'confirmation' =>
                         trim(($item->first_name ?? '') . ' ' . ($item->last_name ?? '')) ?: 'N/A',
@@ -110,7 +154,9 @@ class RecordController extends Controller
             });
         };
 
+        // Decide which tables to search
         if ($normalized && in_array($normalized, $allowedCategories)) {
+            // Per-sacrament search
             $results = match ($normalized) {
                 'baptism' => $searchIn(Baptism::class, 'baptism', [
                     'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
@@ -129,6 +175,7 @@ class RecordController extends Controller
                 ]),
             };
         } else {
+            // All sacraments — search everything
             $results = collect()
                 ->merge($searchIn(Baptism::class, 'baptism', [
                     'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
@@ -154,6 +201,9 @@ class RecordController extends Controller
         ]);
     }
 
+    /**
+     * Show the form for creating a new record.
+     */
     public function create(Request $request)
     {
         $category = $request->query('category', 'Baptism');
@@ -162,6 +212,7 @@ class RecordController extends Controller
         return view('records.create', compact('category', 'book_number'));
     }
 
+    // --- Certificate View Methods ---
     public function showBaptism($id) { return view('records.baptism_certificate', ['record' => Baptism::findOrFail($id)]); }
     public function showCommunion($id) { return view('records.communion_certificate', ['record' => Communion::findOrFail($id)]); }
     public function showConfirmation($id) { return view('records.confirmation_certificate', ['record' => Confirmation::findOrFail($id)]); }
