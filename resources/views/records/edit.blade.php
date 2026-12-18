@@ -95,7 +95,7 @@
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
                             <select name="legitimacy" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-    @foreach(['Legitimate', 'Illegitimate', 'Civil', 'Cath.', 'Aglipayan', 'Natural'] as $leg)
+    @foreach(['Legitimate', 'Illegitimate', 'Civil', 'Cath.', 'Aglipayan', 'Muslim', ' Methodism', 'Natural'] as $leg)
         <option value="{{ $leg }}" {{ $record->legitimacy === $leg ? 'selected' : '' }}>{{ $leg }}</option>
     @endforeach
 </select>
