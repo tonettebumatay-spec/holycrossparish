@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Schema;
 class RecordController extends Controller
 {
     /**
-     * Display the list of record categories (Books) or dynamic listings.
+- Display the list of record categories (Books) or dynamic listings.
      */
     public function index(Request $request)
     {
@@ -96,8 +96,8 @@ class RecordController extends Controller
     }
 
     /**
-     * Search records by name across one or all sacrament tables.
-     * Optional ?category=baptism limits the search to a specific sacrament.
+- Search records by name across one or all sacrament tables.
+- Optional ?category=baptism limits the search to a specific sacrament.
      */
     public function search(Request $request)
     {
@@ -260,8 +260,8 @@ class RecordController extends Controller
     }
 
     /**
-     * Show the form for editing the specified record.
-     * Route: /records/{category}/{id}/edit
+- Show the form for editing the specified record.
+- Route: /records/{category}/{id}/edit
      */
     public function edit($category, $id, Request $request)
     {
@@ -285,10 +285,12 @@ class RecordController extends Controller
 
     public function destroy($id, Request $request)
     {
-        $category = strtolower($request->query('category', 'baptism'));
-        $this->resolveModel($category)->findOrFail($id)->delete();
-        
-        return redirect()->route('records.index', ['category' => $category, 'book_number' => $request->query('book_number', 1)])
+        $category = strtolower($request->input('category', $request->query('category', 'baptism')));
+        $record = $this->resolveModel($category)->findOrFail($id);
+        $bookNumber = $record->book_number ?? $request->input('book_number', $request->query('book_number', 1));
+        $record->delete();
+
+        return redirect()->route('records.index', ['category' => $category, 'book_number' => $bookNumber])
                          ->with('success', 'Record deleted!');
     }
 
