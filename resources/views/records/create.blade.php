@@ -88,13 +88,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
-                            <select name="legitimacy" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                                <option value="Legitimate">Legitimate</option>
-                                <option value="Illegitimate">Illegitimate</option>
-                                <option value="Civil">Civil</option>
-                                <option value="Aglipayan">Aglipayan</option>
-                                <option value="Natural">Natural</option>
-                            </select>
+                            <input type="text" name="legitimacy" placeholder="e.g. Legitimate, Illegitimate, Civil, Aglipayan, Natural" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>

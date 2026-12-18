@@ -2,11 +2,12 @@
 
 @section('content')
 <div class="w-full min-h-screen bg-[#f8fafc] py-12 px-4 flex flex-col items-center justify-start font-sans">
+    
     <div class="w-full max-w-4xl bg-white rounded-lg shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-gray-100 p-6 md:p-10 space-y-8 mt-4">
-
+        
         <!-- BACK BUTTON -->
         <div class="mb-4">
-            <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}"
+            <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}" 
                class="inline-flex items-center gap-2 text-gray-500 hover:text-gray-700 text-xs font-bold uppercase tracking-wider transition-colors">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -30,7 +31,6 @@
             $cat = strtolower($category);
         @endphp
 
-        <!-- ==================== BAPTISM EDIT ==================== -->
         @if($cat === 'baptism')
             <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 EDIT BAPTISMAL RECORD
@@ -77,9 +77,9 @@
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name and Surname</label>
-                            <input type="text" name="candidate_name" required
+                            <input type="text" name="candidate_name" required placeholder="Name and Surname"
                                    value="{{ trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '')) }}"
-                                   class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                                   class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -94,11 +94,9 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
-                            <select name="legitimacy" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-    @foreach(['Legitimate', 'Illegitimate', 'Civil', 'Cath.', 'Aglipayan', 'Muslim', ' Methodism', 'Natural'] as $leg)
-        <option value="{{ $leg }}" {{ $record->legitimacy === $leg ? 'selected' : '' }}>{{ $leg }}</option>
-    @endforeach
-</select>
+                            <input type="text" name="legitimacy" placeholder="e.g. Legitimate, Illegitimate, Civil, Aglipayan, Natural"
+                                   value="{{ $record->legitimacy }}"
+                                   class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -125,53 +123,45 @@
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
-                            <input type="text" name="residence" value="{{ $record->residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="residence" placeholder="Street, Barangay, City/Municipality" value="{{ $record->residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
                 <!-- V. SPONSORS -->
-<div>
-    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">V. SPONSORS</h3>
-    @php
-        $godfatherParts = explode('—', $record->godfather ?? '', 2);
-        $gfName = trim($godfatherParts[0] ?? '');
-        $gfRes = trim($record->godfather_residence ?? ($godfatherParts[1] ?? ''));
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">V. SPONSORS</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
+                            <input type="text" name="godfather" value="{{ $record->godfather }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
+                            <input type="text" name="godfather_residence" value="{{ $record->godfather_residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
+                            <input type="text" name="godmother" value="{{ $record->godmother }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
+                            <input type="text" name="godmother_residence" value="{{ $record->godmother_residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                    </div>
+                </div>
 
-        $godmotherParts = explode('—', $record->godmother ?? '', 2);
-        $gmName = trim($godmotherParts[0] ?? '');
-        $gmRes = trim($record->godmother_residence ?? ($godmotherParts[1] ?? ''));
-    @endphp
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
-            <input type="text" name="godfather" value="{{ $gfName }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
-            <input type="text" name="godfather_residence" value="{{ $gfRes }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
-            <input type="text" name="godmother" value="{{ $gmName }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
-            <input type="text" name="godmother_residence" value="{{ $gmRes }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-        </div>
-    </div>
-</div>
                 <!-- VI. NAME OF MINISTER & REMARKS -->
                 <div>
                     <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">VI. NAME OF MINISTER</h3>
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" required value="{{ $record->minister_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" placeholder="Rev. Fr. Name of Priest" required value="{{ $record->minister_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all">{{ $record->remarks }}</textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks...">{{ $record->remarks }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -181,13 +171,12 @@
                         UPDATE BAPTISM RECORD
                     </button>
                     <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
-                        Cancel
+                        Cancel Registration
                     </a>
                 </div>
             </form>
         @endif
 
-        <!-- ==================== COMMUNION EDIT ==================== -->
         @if($cat === 'communion')
             <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 EDIT HOLY COMMUNION RECORD
@@ -261,13 +250,12 @@
                         UPDATE COMMUNION RECORD
                     </button>
                     <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
-                        Cancel
+                        Cancel Registration
                     </a>
                 </div>
             </form>
         @endif
 
-        <!-- ==================== CONFIRMATION EDIT ==================== -->
         @if($cat === 'confirmation')
             <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 EDIT CONFIRMATION RECORD
@@ -298,7 +286,7 @@
                             <input type="text" name="year" required value="{{ $record->year }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Month & Day</label>
+                            <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Month & Day of Confirmation</label>
                             <input type="text" name="month_day" required value="{{ $record->month_day }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
@@ -309,7 +297,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Names and Surname</label>
-                            <input type="text" name="candidate_name" required value="{{ trim(($record->first_name ?? '') . ' ' . ($record->last_name ?? '')) }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="candidate_name" required value="{{ trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '')) }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Baptism</label>
@@ -345,7 +333,7 @@
                 </div>
 
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. SPONSORS</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. SPONSORS <span class="text-xs font-normal text-gray-500">(Nullable Names and Residence)</span></h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
@@ -385,13 +373,12 @@
                         UPDATE CONFIRMATION RECORD
                     </button>
                     <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
-                        Cancel
+                        Cancel Registration
                     </a>
                 </div>
             </form>
         @endif
 
-        <!-- ==================== WEDDING EDIT ==================== -->
         @if($cat === 'wedding')
             <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 EDIT WEDDING RECORD
@@ -428,80 +415,102 @@
                     </div>
                 </div>
 
+                <!-- GROOM -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">I. GROOM'S INFORMATION</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">I. GROOM DETAILS</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Full Name</label>
-                            <input type="text" name="groom_name" required value="{{ $record->groom_name ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Groom</label>
+                            <input type="text" name="groom_name" required value="{{ $record->groom_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Age</label>
-                            <input type="number" name="groom_age" value="{{ $record->groom_age ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace (Contracting Party)</label>
+                            <input type="text" name="groom_birthplace" value="{{ $record->groom_birthplace }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Father</label>
-                            <input type="text" name="groom_father" value="{{ $record->groom_father ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
+                            <input type="number" name="groom_age" required value="{{ $record->groom_age }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Mother</label>
-                            <input type="text" name="groom_mother" value="{{ $record->groom_mother ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
+                            <input type="text" name="groom_status" value="{{ $record->groom_status }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
+                            <input type="text" name="groom_residence" value="{{ $record->groom_residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Residence</label>
-                            <input type="text" name="groom_residence" value="{{ $record->groom_residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Parents</label>
+                            <input type="text" name="groom_parents" value="{{ $record->groom_parents }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
+                <!-- BRIDE -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. BRIDE'S INFORMATION</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. BRIDE DETAILS</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Full Name</label>
-                            <input type="text" name="bride_name" required value="{{ $record->bride_name ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Bride</label>
+                            <input type="text" name="bride_name" required value="{{ $record->bride_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Age</label>
-                            <input type="number" name="bride_age" value="{{ $record->bride_age ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace (Contracting Party)</label>
+                            <input type="text" name="bride_birthplace" value="{{ $record->bride_birthplace }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Father</label>
-                            <input type="text" name="bride_father" value="{{ $record->bride_father ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
+                            <input type="number" name="bride_age" required value="{{ $record->bride_age }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Mother</label>
-                            <input type="text" name="bride_mother" value="{{ $record->bride_mother ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
+                            <input type="text" name="bride_status" value="{{ $record->bride_status }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
+                            <input type="text" name="bride_residence" value="{{ $record->bride_residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Residence</label>
-                            <input type="text" name="bride_residence" value="{{ $record->bride_residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Parents</label>
+                            <input type="text" name="bride_parents" value="{{ $record->bride_parents }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
+                <!-- WITNESSES -->
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. WITNESSES & MINISTER</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. WITNESSES</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Sponsor / Witness 1</label>
-                            <input type="text" name="sponsor_1" value="{{ $record->sponsor_1 ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Witness Name and Surname</label>
+                            <input type="text" name="witness1_name" value="{{ $record->witness1_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Sponsor / Witness 2</label>
-                            <input type="text" name="sponsor_2" value="{{ $record->sponsor_2 ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Witness 1)</label>
+                            <input type="text" name="witness1_residence" value="{{ $record->witness1_residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Marriage</label>
-                            <input type="date" name="marriage_date" value="{{ !empty($record->marriage_date) ? \Carbon\Carbon::parse($record->marriage_date)->format('Y-m-d') : '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Witness Name and Surname</label>
+                            <input type="text" name="witness2_name" value="{{ $record->witness2_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Witness 2)</label>
+                            <input type="text" name="witness2_residence" value="{{ $record->witness2_residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MINISTER & REMARKS -->
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">IV. MINISTER & REMARKS</h3>
+                    <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" required value="{{ $record->minister_name ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" required value="{{ $record->minister_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
-                        <div class="md:col-span-2">
+                        <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all">{{ $record->remarks ?? '' }}</textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all">{{ $record->remarks }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -511,13 +520,12 @@
                         UPDATE WEDDING RECORD
                     </button>
                     <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
-                        Cancel
+                        Cancel Registration
                     </a>
                 </div>
             </form>
         @endif
 
-        <!-- ==================== FUNERAL EDIT ==================== -->
         @if($cat === 'funeral')
             <div class="w-full bg-[#242b35] text-white text-center py-3.5 rounded-sm uppercase font-bold text-sm tracking-[0.2em] shadow-sm">
                 EDIT FUNERAL RECORD
@@ -549,51 +557,72 @@
                 <div>
                     <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">I. DECEASED INFORMATION</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name</label>
-                            <input type="text" name="deceased_name" required value="{{ $record->deceased_name ?? trim(($record->first_name ?? '') . ' ' . ($record->last_name ?? '')) }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Deceased</label>
+                            <input type="text" name="deceased_name" required value="{{ $record->deceased_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
-                            <input type="number" name="age" value="{{ $record->age ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age at Death</label>
+                            <input type="text" name="age" value="{{ $record->age_at_death }}" placeholder="e.g. 6 days, 6 months, 6 years" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Death</label>
-                            <input type="date" name="death_date" value="{{ !empty($record->death_date) ? \Carbon\Carbon::parse($record->death_date)->format('Y-m-d') : '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Burial</label>
-                            <input type="date" name="burial_date" value="{{ !empty($record->burial_date) ? \Carbon\Carbon::parse($record->burial_date)->format('Y-m-d') : '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
+                            <select name="civil_status" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                                @foreach(['Single', 'Married', 'Widowed', 'Child'] as $cs)
+                                    <option value="{{ $cs }}" {{ $record->marital_status === $cs ? 'selected' : '' }}>{{ $cs }}</option>
+                                @endforeach
+                            </select>
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence / Address</label>
-                            <input type="text" name="residence" value="{{ $record->residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Spouse Name (if married)</label>
+                            <input type="text" name="spouse_name" value="{{ $record->spouse_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
+                            <input type="text" name="residence" value="{{ $record->residence }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. FAMILY & BURIAL DETAILS</h3>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">II. DEATH & BURIAL DETAILS</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Spouse / Next of Kin</label>
-                            <input type="text" name="spouse_or_kin" value="{{ $record->spouse_or_kin ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Death</label>
+                            <input type="date" name="death_date" required value="{{ $record->death_date ? \Carbon\Carbon::parse($record->death_date)->format('Y-m-d') : '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Cemetery / Place of Burial</label>
-                            <input type="text" name="burial_place" value="{{ $record->burial_place ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Burial</label>
+                            <input type="date" name="burial_date" required value="{{ $record->burial_date ? \Carbon\Carbon::parse($record->burial_date)->format('Y-m-d') : '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Cause of Death</label>
+                            <input type="text" name="cause_of_death" value="{{ $record->cause_of_death }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Burial</label>
+                            <input type="text" name="burial_place" value="{{ $record->cemetery_name ?? 'Municipal Cemetery of Alcala' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">III. MINISTER & SACRAMENTS</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" required value="{{ $record->minister_name ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" value="{{ $record->minister_name }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Cause of Death</label>
-                            <input type="text" name="cause_of_death" value="{{ $record->cause_of_death ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Received Sacraments?</label>
+                            <select name="sacraments_received" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                                <option value="0" {{ (string)$record->sacraments_received === '0' ? 'selected' : '' }}>Not able to receive Sacraments</option>
+                                <option value="1" {{ (string)$record->sacraments_received === '1' ? 'selected' : '' }}>Received Sacraments before death</option>
+                            </select>
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all">{{ $record->remarks ?? '' }}</textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all">{{ $record->remarks }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -603,7 +632,7 @@
                         UPDATE FUNERAL RECORD
                     </button>
                     <a href="{{ route('records.index', ['category' => $category, 'book_number' => $book_number]) }}" class="text-xs text-gray-500 hover:text-gray-700 underline tracking-wider font-medium transition-colors">
-                        Cancel
+                        Cancel Registration
                     </a>
                 </div>
             </form>

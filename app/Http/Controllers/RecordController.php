@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Schema;
 class RecordController extends Controller
 {
     /**
-- Display the list of record categories (Books) or dynamic listings.
+     * Display the list of record categories (Books) or dynamic listings.
      */
     public function index(Request $request)
     {
@@ -96,8 +96,8 @@ class RecordController extends Controller
     }
 
     /**
-- Search records by name across one or all sacrament tables.
-- Optional ?category=baptism limits the search to a specific sacrament.
+     * Search records by name across one or all sacrament tables.
+     * Optional ?category=baptism limits the search to a specific sacrament.
      */
     public function search(Request $request)
     {
@@ -160,7 +160,7 @@ class RecordController extends Controller
                     'first_name', 'last_name',
                 ]),
                 'confirmation' => $searchIn(Confirmation::class, 'confirmation', [
-                    'first_name', 'last_name', 'father_name', 'mother_name',
+                    'first_name', 'middle_name', 'last_name', 'father_name', 'mother_name',
                 ]),
                 'wedding' => $searchIn(Wedding::class, 'wedding', [
                     'groom_name', 'bride_name', 'groom_parents', 'bride_parents',
@@ -178,7 +178,7 @@ class RecordController extends Controller
                     'first_name', 'last_name',
                 ]))
                 ->merge($searchIn(Confirmation::class, 'confirmation', [
-                    'first_name', 'last_name', 'father_name', 'mother_name',
+                    'first_name', 'middle_name', 'last_name', 'father_name', 'mother_name',
                 ]))
                 ->merge($searchIn(Wedding::class, 'wedding', [
                     'groom_name', 'bride_name',
@@ -260,8 +260,8 @@ class RecordController extends Controller
     }
 
     /**
-- Show the form for editing the specified record.
-- Route: /records/{category}/{id}/edit
+     * Show the form for editing the specified record.
+     * Route: /records/{category}/{id}/edit
      */
     public function edit($category, $id, Request $request)
     {
@@ -277,6 +277,103 @@ class RecordController extends Controller
         $request->validate(['category' => 'required|string', 'book_number' => 'required|integer']);
         
         $record = $this->resolveModel($category)->findOrFail($id);
+
+        // Handle splits/merges
+        if ($category === 'baptism') {
+            $candidateName = trim((string) $request->input('candidate_name'));
+            $parts = preg_split('/\s+/', $candidateName);
+            $firstName = $parts[0] ?? null;
+            $middleName = null;
+            $lastName = null;
+            if (count($parts) === 1) {
+                $firstName = $parts[0];
+            } elseif (count($parts) === 2) {
+                $firstName = $parts[0];
+                $lastName = $parts[1];
+            } else {
+                $firstName = $parts[0];
+                $lastName = $parts[count($parts) - 1];
+                $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
+            }
+
+            $godfather = trim((string) $request->input('godfather'));
+            $godfatherRes = trim((string) $request->input('godfather_residence'));
+            if ($godfatherRes !== '') {
+                $godfather = trim($godfather . ($godfather !== '' ? ' — ' : '') . $godfatherRes);
+            }
+            $godmother = trim((string) $request->input('godmother'));
+            $godmotherRes = trim((string) $request->input('godmother_residence'));
+            if ($godmotherRes !== '') {
+                $godmother = trim($godmother . ($godmother !== '' ? ' — ' : '') . $godmotherRes);
+            }
+
+            $request->merge([
+                'first_name' => $firstName,
+                'middle_name' => $middleName,
+                'last_name' => $lastName,
+                'mother_maiden_name' => $request->input('mother_name'),
+                'residence' => $request->input('residence') ?: 'N/A',
+                'godfather' => $godfather,
+                'godmother' => $godmother,
+            ]);
+        }
+
+        if ($category === 'confirmation') {
+            $candidateName = trim((string) $request->input('candidate_name'));
+            $parts = preg_split('/\s+/', $candidateName);
+            $firstName = $parts[0] ?? null;
+            $middleName = null;
+            $lastName = null;
+            if (count($parts) === 1) {
+                $firstName = $parts[0];
+            } elseif (count($parts) === 2) {
+                $firstName = $parts[0];
+                $lastName = $parts[1];
+            } else {
+                $firstName = $parts[0];
+                $lastName = $parts[count($parts) - 1];
+                $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
+            }
+
+            $request->merge([
+                'first_name' => $firstName,
+                'middle_name' => $middleName,
+                'last_name' => $lastName,
+                'sponsors' => trim(
+                    ($request->input('godfather_name') ?? '') .
+                    ($request->input('godmother_name') ? ' & ' . $request->input('godmother_name') : '')
+                ),
+                'birthplace' => $request->input('birthplace') ?: 'N/A',
+            ]);
+        }
+
+        if ($category === 'funeral') {
+            $deceasedName = trim((string) $request->input('deceased_name'));
+            if ($deceasedName === '') {
+                $deceasedName = 'N/A';
+            }
+            $ageAtDeath = trim((string) $request->input('age'));
+            if ($ageAtDeath === '') {
+                $ageAtDeath = null;
+            }
+            $request->merge([
+                'deceased_name'  => $deceasedName,
+                'age_at_death'   => $ageAtDeath,
+                'marital_status' => $request->input('civil_status'),
+                'cemetery_name'  => $request->input('burial_place'),
+                'residence'      => $request->input('residence') ?: 'N/A',
+            ]);
+        }
+
+        if ($category === 'wedding') {
+            $request->merge([
+                'groom_parents_residence' => $request->input('groom_parents_residence')
+                    ?: ($request->input('groom_residence') ?: 'N/A'),
+                'bride_parents_residence' => $request->input('bride_parents_residence')
+                    ?: ($request->input('bride_residence') ?: 'N/A'),
+            ]);
+        }
+
         $record->update($request->except(['_token', '_method', 'category']));
         
         return redirect()->route('records.index', ['category' => $category, 'book_number' => $request->book_number])
@@ -313,7 +410,7 @@ class RecordController extends Controller
             $rules['father_name'] = 'required|string';
             $rules['mother_name'] = 'required|string';
             $rules['minister_name'] = 'required|string';
-            $rules['legitimacy'] = 'required|string|in:Legitimate,Illegitimate,Civil,Aglipayan,Natural';
+            $rules['legitimacy'] = 'nullable|string';
             $rules['residence'] = 'nullable|string';
             $rules['godfather_residence'] = 'nullable|string|max:255';
             $rules['godmother_residence'] = 'nullable|string|max:255';
@@ -429,11 +526,24 @@ class RecordController extends Controller
             $candidateName = trim((string) $request->input('candidate_name'));
             $parts = preg_split('/\s+/', $candidateName);
             $firstName = $parts[0] ?? null;
-            $lastName = count($parts) ? $parts[count($parts) - 1] : null;
+            $middleName = null;
+            $lastName = null;
+            if (count($parts) === 1) {
+                $firstName = $parts[0];
+            } elseif (count($parts) === 2) {
+                $firstName = $parts[0];
+                $lastName = $parts[1];
+            } else {
+                $firstName = $parts[0];
+                $lastName = $parts[count($parts) - 1];
+                $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
+            }
 
             $request->merge([
                 'first_name' => $firstName,
+                'middle_name' => $middleName,
                 'last_name' => $lastName,
+                'birthplace' => $request->input('birthplace') ?: 'N/A',
                 'sponsors' => trim(
                     ($request->input('godfather_name') ?? '') .
                     ($request->input('godmother_name') ? ' & ' . $request->input('godmother_name') : '')
@@ -461,8 +571,17 @@ class RecordController extends Controller
             ]);
         }
 
-        if ($category === 'wedding' && $request->has('minister_name')) {
-            $request->merge(['minister' => $request->input('minister_name')]);
+        if ($category === 'wedding') {
+            if ($request->has('minister_name')) {
+                $request->merge(['minister' => $request->input('minister_name')]);
+            }
+
+            $request->merge([
+                'groom_parents_residence' => $request->input('groom_parents_residence')
+                    ?: ($request->input('groom_residence') ?: 'N/A'),
+                'bride_parents_residence' => $request->input('bride_parents_residence')
+                    ?: ($request->input('bride_residence') ?: 'N/A'),
+            ]);
         }
 
         $dbColumns = Schema::getColumnListing($tableName);

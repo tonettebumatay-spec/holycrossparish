@@ -19,7 +19,6 @@
                 <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">CONFIRMATION — BOOK {{ $bookNumber }}</p>
             </div>
 
-            <!-- Client-side Search Bar (Centered, pareho sa Wedding) -->
             <div class="flex justify-center mb-4">
                 <div class="relative flex items-center gap-3">
                     <input type="text" id="record-search" placeholder="Search confirmation records by name or BK/PG/LN..."
@@ -45,12 +44,14 @@
                     <tbody class="divide-y divide-gray-100" id="record-tbody">
                         @forelse($records as $record)
                         <tr class="hover:bg-gray-50/50 transition record-row"
-                            data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}">
+                            data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}">
                             <td class="px-4 py-4 text-xs font-bold text-gray-500">{{ $record->line_number }}</td>
                             <td class="px-4 py-4 text-xs text-gray-600 uppercase">{{ $record->year }}</td>
                             <td class="px-4 py-4 text-xs text-gray-600 uppercase">{{ $record->month_day }}</td>
                             <td class="px-6 py-4 font-black text-gray-900 uppercase text-sm">
-                                {{ $record->first_name }} {{ $record->last_name }}
+                                {{ $record->first_name }}
+                                @if($record->middle_name) {{ $record->middle_name }} @endif
+                                {{ $record->last_name }}
                                 <span class="block text-[10px] font-normal text-gray-400 italic lowercase tracking-tight">born in {{ $record->birthplace }}</span>
                             </td>
                             <td class="px-4 py-4 text-xs text-gray-600">{{ $record->age }}</td>

@@ -15,6 +15,7 @@ class Confirmation extends Model
         'year',
         'month_day',
         'first_name',
+        'middle_name',
         'last_name',
         'age',
         'birthplace',
