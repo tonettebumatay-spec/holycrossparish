@@ -56,7 +56,7 @@
                                     {{ $record->residence ?? 'N/A' }}
                                 </td>
                                 <td class="px-6 py-4 text-xs font-bold text-gray-700">
-                                    {{ $record->age_at_death ?? 'N/A' }} yrs
+                                    {{ $record->age_at_death ?? 'N/A' }}
                                 </td>
                                 <td class="px-6 py-4 text-xs text-gray-600">
                                     <div>Died: {{ $record->death_date ? \Carbon\Carbon::parse($record->death_date)->format('M d, Y') : 'N/A' }}</div>

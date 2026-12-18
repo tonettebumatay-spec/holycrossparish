@@ -102,11 +102,10 @@ class RecordController extends Controller
     public function search(Request $request)
     {
         $query = trim((string) $request->input('q'));
-        $category = $request->input('category'); // optional filter
+        $category = $request->input('category');
 
         $results = collect();
 
-        // If no query, return empty results page
         if ($query === '') {
             return view('records.search_results', [
                 'query' => '',
@@ -115,7 +114,6 @@ class RecordController extends Controller
             ]);
         }
 
-        // Normalize category
         $normalized = strtolower(trim((string) $category));
         $allowedCategories = ['baptism', 'communion', 'confirmation', 'wedding', 'funeral'];
 
@@ -131,7 +129,6 @@ class RecordController extends Controller
                 ->orderBy('line_number', 'asc')
                 ->orderBy('id', 'asc')
                 ->limit(50)->get()->map(function ($item) use ($type) {
-                // Build display name per sacrament
                 $name = match (strtolower($type)) {
                     'baptism', 'communion', 'confirmation' =>
                         trim(($item->first_name ?? '') . ' ' . ($item->last_name ?? '')) ?: 'N/A',
@@ -154,9 +151,7 @@ class RecordController extends Controller
             });
         };
 
-        // Decide which tables to search
         if ($normalized && in_array($normalized, $allowedCategories)) {
-            // Per-sacrament search
             $results = match ($normalized) {
                 'baptism' => $searchIn(Baptism::class, 'baptism', [
                     'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
@@ -175,7 +170,6 @@ class RecordController extends Controller
                 ]),
             };
         } else {
-            // All sacraments — search everything
             $results = collect()
                 ->merge($searchIn(Baptism::class, 'baptism', [
                     'first_name', 'last_name', 'father_name', 'mother_name', 'mother_maiden_name',
@@ -201,9 +195,6 @@ class RecordController extends Controller
         ]);
     }
 
-    /**
-     * Show the form for creating a new record.
-     */
     public function create(Request $request)
     {
         $category = $request->query('category', 'Baptism');
@@ -212,7 +203,6 @@ class RecordController extends Controller
         return view('records.create', compact('category', 'book_number'));
     }
 
-    // --- Certificate View Methods ---
     public function showBaptism($id) { return view('records.baptism_certificate', ['record' => Baptism::findOrFail($id)]); }
     public function showCommunion($id) { return view('records.communion_certificate', ['record' => Communion::findOrFail($id)]); }
     public function showConfirmation($id) { return view('records.confirmation_certificate', ['record' => Confirmation::findOrFail($id)]); }
@@ -439,9 +429,14 @@ class RecordController extends Controller
                 $deceasedName = 'N/A';
             }
 
+            $ageAtDeath = trim((string) $request->input('age'));
+            if ($ageAtDeath === '') {
+                $ageAtDeath = null;
+            }
+
             $request->merge([
                 'deceased_name'  => $deceasedName,
-                'age_at_death'   => $request->input('age'),
+                'age_at_death'   => $ageAtDeath,
                 'marital_status' => $request->input('civil_status'),
                 'cemetery_name'  => $request->input('burial_place'),
                 'residence'      => $request->input('residence') ?: 'N/A',
