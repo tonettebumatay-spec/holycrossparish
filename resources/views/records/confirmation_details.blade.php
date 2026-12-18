@@ -19,11 +19,11 @@
                 <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">CONFIRMATION — BOOK {{ $bookNumber }}</p>
             </div>
 
-            <!-- Client-side Search Bar -->
-            <div class="flex justify-end mb-4">
-                <div class="relative">
-                    <input type="text" id="record-search" placeholder="🔍 Search records..."
-                           class="w-72 border border-gray-300 rounded-full pl-5 pr-5 py-2.5 text-sm italic focus:outline-none focus:border-[#4d290a] transition-all shadow-sm">
+            <!-- Client-side Search Bar (Centered, pareho sa Wedding) -->
+            <div class="flex justify-center mb-4">
+                <div class="relative flex items-center gap-3">
+                    <input type="text" id="record-search" placeholder="Search confirmation records by name or BK/PG/LN..."
+                           class="w-96 border border-gray-300 rounded-full pl-5 pr-5 py-2.5 text-sm italic focus:outline-none focus:border-[#4d290a] transition-all shadow-sm">
                 </div>
             </div>
 
@@ -44,7 +44,8 @@
                     </thead>
                     <tbody class="divide-y divide-gray-100" id="record-tbody">
                         @forelse($records as $record)
-                        <tr class="hover:bg-gray-50/50 transition record-row">
+                        <tr class="hover:bg-gray-50/50 transition record-row"
+                            data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}">
                             <td class="px-4 py-4 text-xs font-bold text-gray-500">{{ $record->line_number }}</td>
                             <td class="px-4 py-4 text-xs text-gray-600 uppercase">{{ $record->year }}</td>
                             <td class="px-4 py-4 text-xs text-gray-600 uppercase">{{ $record->month_day }}</td>
@@ -181,8 +182,8 @@
                 const rows = tbody.querySelectorAll('tr.record-row');
                 rows.forEach(row => {
                     if (row.querySelector('td[colspan]')) return;
-                    const text = row.innerText.toLowerCase();
-                    row.style.display = (term === '' || text.includes(term)) ? '' : 'none';
+                    const searchable = row.getAttribute('data-search') || '';
+                    row.style.display = (term === '' || searchable.includes(term)) ? '' : 'none';
                 });
             });
         });
