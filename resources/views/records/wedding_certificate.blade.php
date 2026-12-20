@@ -23,7 +23,14 @@
         .bottom-right { bottom: 8px; right: 8px; border-right: 2px double #C5A059; border-bottom: 2px double #C5A059; }
         .inner-border { border: 1px solid #C5A059; margin: 4px; }
         
-        input, select { transition: all 0.2s ease; background: transparent; }
+        input, select { 
+            transition: all 0.2s ease; 
+            border: none !important;
+            border-bottom: 1px solid #9ca3af !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 0 !important;
+        }
         input:hover, select:hover { background-color: #fef3c7; }
         input:focus, select:focus { outline: none; border-bottom-color: #8B4513; background-color: #fffbeb; }
     </style>
@@ -59,7 +66,7 @@
 
                     <!-- Header with Logos -->
                     <div class="flex justify-center items-center gap-3 mb-3">
-                        <!-- LEFT: Parish Logo (holylogo.png) -->
+                        <!-- LEFT: Parish Logo -->
                         <div class="w-10 h-10 flex items-center justify-center">
                             <img src="{{ asset('images/holylogo.png') }}" alt="Parish Logo" class="object-contain max-h-full max-w-full rounded-full" onerror="this.style.display='none'">
                         </div>
@@ -71,7 +78,7 @@
                             <p class="text-[9px] tracking-wide text-gray-600">Alcala, Pangasinan 2425</p>
                         </div>
                         
-                        <!-- RIGHT: Diocese Logo (dialogo.png) -->
+                        <!-- RIGHT: Diocese Logo -->
                         <div class="w-10 h-10 flex items-center justify-center">
                             <img src="{{ asset('images/diologo.png') }}" alt="Diocese Logo" class="object-contain max-h-full max-w-full rounded-full" onerror="this.style.display='none'">
                         </div>
@@ -161,14 +168,8 @@
                         <p class="text-[10px]">Issued this <span class="font-bold">{{ now()->format('jS') }}</span> day of <span class="font-bold">{{ now()->format('F, Y') }}</span></p>
                     </div>
 
-                    <!-- Signature and Seal - Compact -->
-                    <div class="flex justify-center items-center gap-8 mt-2">
-                        <div class="text-center">
-                            <div class="mx-auto w-12 h-12 border-2 border-[#8B4513] rounded-full flex items-center justify-center">
-                                <span class="text-[6px] text-gray-400 text-center">PARISH SEAL</span>
-                            </div>
-                            <p class="text-[8px] text-gray-500">Parish Seal</p>
-                        </div>
+                    <!-- Signature Only (Walang Parish Seal) -->
+                    <div class="flex justify-center items-center mt-2">
                         <div class="text-center">
                             <input type="text" name="parish_priest" value="REV. FR. ELISAR CHRISTOPHER M. ITCHON" 
                                    class="font-bold border-b border-black text-[9px] text-center bg-transparent w-48 uppercase">
@@ -176,7 +177,7 @@
                         </div>
                     </div>
 
-                    <!-- Book Reference - Compact -->
+                    <!-- Book Reference -->
                     <div class="text-center mt-3 text-[9px] text-gray-500 flex justify-center gap-3">
                         <span>Registered in Book No. <input type="text" name="book_number" value="{{ $record->book_number }}" class="w-10 text-center border-b border-gray-300 bg-transparent"></span>
                         <span>Page No. <input type="text" name="page_number" value="{{ $record->page_number }}" class="w-10 text-center border-b border-gray-300 bg-transparent"></span>
@@ -187,10 +188,10 @@
                     <div class="mt-2 flex justify-end">
                         <div class="flex flex-col items-center">
                             @php 
-                                $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'wedding', 'id' => $record->id])) . "&size=40&margin=0";
+                                $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'wedding', 'id' => $record->id])) . "&size=90&margin=0";
                             @endphp
-                            <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="35" height="35">
-                            <p class="text-[5px] uppercase font-bold mt-0.5 text-gray-400">Verify</p>
+                            <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="90" height="90">
+                            <p class="text-[7px] uppercase font-bold mt-0.5 text-gray-500">Scan to Verify</p>
                         </div>
                     </div>
 

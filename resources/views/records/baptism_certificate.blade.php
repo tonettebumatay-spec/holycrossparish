@@ -22,6 +22,11 @@
         
         input, select {
             transition: all 0.2s ease;
+            border: none !important;
+            border-bottom: 1px solid #9ca3af !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 0 !important;
         }
         
         input:hover, select:hover {
@@ -62,7 +67,7 @@
                 
                 <div class="w-full">
                     <div class="flex justify-between items-center px-6 mb-2">
-                        <!-- LEFT: Parish Logo (holylogo.png) -->
+                        <!-- LEFT: Parish Logo -->
                         <div class="w-16 h-16 flex items-center justify-center">
                             <img src="{{ asset('images/holylogo.png') }}" alt="Parish Logo" class="object-contain max-h-full max-w-full rounded-full">
                         </div>
@@ -74,7 +79,7 @@
                             <p class="text-[9px] tracking-wide text-gray-600 font-serif">Alcala, Pangasinan 2425</p>
                         </div>
                         
-                        <!-- RIGHT: Diocese Logo (dialogo.png) -->
+                        <!-- RIGHT: Diocese Logo -->
                         <div class="w-16 h-16 flex items-center justify-center">
                             <img src="{{ asset('images/diologo.png') }}" alt="Diocese Logo" class="object-contain max-h-full max-w-full rounded-full">
                         </div>
@@ -109,16 +114,17 @@
                             ] as $label => $field)
                             <div class="flex items-baseline">
                                 <span class="w-32 text-gray-700 font-medium shrink-0">{{ $label }}:</span>
-                                <input type="text" name="{{ $field }}" value="{{ ($field == 'birth_date' || $field == 'baptism_date') ? \Carbon\Carbon::parse($record->$field)->format('F d, Y') : $record->$field }}" 
+                                <input type="text" name="{{ $field }}" value="{{ ($field == 'birth_date' || $field == 'baptism_date') ? ($record->$field ? \Carbon\Carbon::parse($record->$field)->format('F d, Y') : '') : ($record->$field ?? '') }}" 
                                        class="flex-1 border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase px-1 py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
                             </div>
                             @endforeach
                             
+                            <!-- Godparents - Hiwalay na lines -->
                             <div class="flex items-start">
                                 <span class="w-32 text-gray-700 font-medium pt-0.5 shrink-0">Godparents:</span>
                                 <div class="flex-1 flex flex-col space-y-3.5">
-                                    <input type="text" name="godfather" value="{{ $record->godfather }}" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
-                                    <input type="text" name="godmother" value="{{ $record->godmother }}" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
+                                    <input type="text" name="godfather" value="{{ $record->godfather }}" placeholder="Godfather" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
+                                    <input type="text" name="godmother" value="{{ $record->godmother }}" placeholder="Godmother" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
                                 </div>
                             </div>
                         </div>
@@ -154,12 +160,12 @@
                         
                         <div class="flex flex-col items-center mb-1">
                             @php 
-                               $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'baptism', 'id' => $record->id])) . "&size=65&margin=0";
+                               $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'baptism', 'id' => $record->id])) . "&size=90&margin=0";
                             @endphp
                             <div class="border border-[#C5A059]/40 p-0.5 bg-white shadow-sm rounded">
-                                <img src="{{ $qrCodeUrl }}" alt="Verify QR" class="w-12 h-12">
+                                <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="90" height="90">
                             </div>
-                            <p class="text-[7px] uppercase font-sans font-bold mt-0.5 tracking-wider text-gray-400">Verify Record</p>
+                            <p class="text-[7px] uppercase font-sans font-bold mt-0.5 tracking-wider text-gray-500">Scan to Verify</p>
                         </div>
                     </div>
 

@@ -1,6 +1,5 @@
 <x-app-layout>
     <style>
-        /* Hide User Settings & Logout Section */
         .hidden.sm\:flex.sm\:items-center.sm\:ml-6 {
             display: none !important;
         }
@@ -43,63 +42,25 @@
             }
         }
         
-        .certificate-container {
-            position: relative;
-        }
-        
-        .corner-decoration {
-            position: absolute;
-            width: 50px;
-            height: 50px;
-            z-index: 10;
-        }
-        
-        .top-left {
-            top: 8px;
-            left: 8px;
-            border-left: 2px double #C5A059;
-            border-top: 2px double #C5A059;
-        }
-        
-        .top-right {
-            top: 8px;
-            right: 8px;
-            border-right: 2px double #C5A059;
-            border-top: 2px double #C5A059;
-        }
-        
-        .bottom-left {
-            bottom: 8px;
-            left: 8px;
-            border-left: 2px double #C5A059;
-            border-bottom: 2px double #C5A059;
-        }
-        
-        .bottom-right {
-            bottom: 8px;
-            right: 8px;
-            border-right: 2px double #C5A059;
-            border-bottom: 2px double #C5A059;
-        }
-        
-        .inner-border {
-            border: 1px solid #C5A059;
-            margin: 3px;
-        }
+        .certificate-container { position: relative; }
+        .corner-decoration { position: absolute; width: 50px; height: 50px; z-index: 10; }
+        .top-left { top: 8px; left: 8px; border-left: 2px double #C5A059; border-top: 2px double #C5A059; }
+        .top-right { top: 8px; right: 8px; border-right: 2px double #C5A059; border-top: 2px double #C5A059; }
+        .bottom-left { bottom: 8px; left: 8px; border-left: 2px double #C5A059; border-bottom: 2px double #C5A059; }
+        .bottom-right { bottom: 8px; right: 8px; border-right: 2px double #C5A059; border-bottom: 2px double #C5A059; }
+        .inner-border { border: 1px solid #C5A059; margin: 3px; }
         
         input, select {
             transition: all 0.2s ease;
+            border: none !important;
+            border-bottom: 1px solid #9ca3af !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 0 !important;
         }
         
-        input:hover, select:hover {
-            background-color: #fef3c7;
-        }
-        
-        input:focus, select:focus {
-            outline: none;
-            border-bottom-color: #8B4513;
-            background-color: #fffbeb;
-        }
+        input:hover, select:hover { background-color: #fef3c7; }
+        input:focus, select:focus { outline: none; border-bottom-color: #8B4513; background-color: #fffbeb; }
     </style>
     
     <div class="py-8 bg-white min-h-screen">
@@ -120,7 +81,7 @@
                 </div>
             </div>
 
-            <!-- Funeral Certificate - Single Coupon -->
+            <!-- Funeral Certificate -->
             <form action="{{ route('records.funeral.update', $record->id) }}" method="POST">
                 @csrf 
                 @method('PUT')
@@ -138,7 +99,7 @@
                             <!-- Header with Logos -->
                             <div class="w-full">
                                 <div class="flex justify-between items-center px-2 mb-2">
-                                    <!-- LEFT: Parish Logo (holylogo.png) -->
+                                    <!-- LEFT: Parish Logo -->
                                     <div class="w-12 h-12 flex items-center justify-center">
                                         <img src="{{ asset('images/holylogo.png') }}" alt="Parish Logo" class="object-contain max-h-full max-w-full rounded-full" onerror="this.src='/baprec.png'">
                                     </div>
@@ -150,21 +111,21 @@
                                         <p class="text-[8px] text-gray-500">Alcala, Pangasinan 2425</p>
                                     </div>
                                     
-                                    <!-- RIGHT: Diocese Logo (dialogo.png) -->
+                                    <!-- RIGHT: Diocese Logo -->
                                     <div class="w-12 h-12 flex items-center justify-center">
                                         <img src="{{ asset('images/diologo.png') }}" alt="Diocese Logo" class="object-contain max-h-full max-w-full rounded-full" onerror="this.style.display='none'">
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Title -->
+                            <!-- Title - Ginawang "Certification of Death" -->
                             <div class="text-center mb-3">
                                 <h2 class="text-md font-bold uppercase tracking-wider border-b border-[#8B4513] inline-block pb-0.5 px-4">
-                                    CERTIFICATE OF FUNERAL
+                                    CERTIFICATION OF DEATH
                                 </h2>
                             </div>
 
-                            <!-- Certificate Body - Compact -->
+                            <!-- Certificate Body -->
                             <div class="space-y-2 text-justify font-serif text-xs leading-relaxed">
                                 <p class="font-semibold">This is to certify that:</p>
                                 
@@ -275,10 +236,10 @@
                             <div class="mt-3 flex justify-end">
                                 <div class="flex flex-col items-center">
                                     @php 
-                                        $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'funeral', 'id' => $record->id])) . "&size=45&margin=0";
+                                        $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'funeral', 'id' => $record->id])) . "&size=90&margin=0";
                                     @endphp
-                                    <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="40" height="40">
-                                    <p class="text-[6px] uppercase font-bold mt-0.5 text-gray-400">Scan to Verify</p>
+                                    <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="90" height="90">
+                                    <p class="text-[7px] uppercase font-bold mt-0.5 text-gray-500">Scan to Verify</p>
                                 </div>
                             </div>
 

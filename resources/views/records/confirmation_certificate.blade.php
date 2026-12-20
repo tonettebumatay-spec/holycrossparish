@@ -50,7 +50,11 @@
         
         input, select {
             transition: all 0.2s ease;
-            background: transparent;
+            border: none !important;
+            border-bottom: 1px solid #9ca3af !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 0 !important;
         }
         
         input:hover, select:hover {
@@ -92,7 +96,7 @@
                     <div class="w-full text-center">
                         <!-- Header with Logos -->
                         <div class="flex justify-center items-center gap-3 mb-2">
-                            <!-- LEFT: Parish Logo (holylogo.png) -->
+                            <!-- LEFT: Parish Logo -->
                             <div class="w-10 h-10 flex items-center justify-center">
                                 <img src="{{ asset('images/holylogo.png') }}" alt="Parish Logo" class="object-contain max-h-full max-w-full rounded-full" onerror="this.style.display='none'">
                             </div>
@@ -104,7 +108,7 @@
                                 <p class="text-[8px] font-bold">Alcala, Pangasinan 2425</p>
                             </div>
                             
-                            <!-- RIGHT: Diocese Logo (dialogo.png) -->
+                            <!-- RIGHT: Diocese Logo -->
                             <div class="w-10 h-10 flex items-center justify-center">
                                 <img src="{{ asset('images/diologo.png') }}" alt="Diocese Logo" class="object-contain max-h-full max-w-full rounded-full" onerror="this.style.display='none'">
                             </div>
@@ -114,29 +118,26 @@
                         
                         <h3 class="text-md italic font-bold mb-4">This is to Certify</h3>
 
-                        <!-- Identity Section - Compact -->
-                        <div class="max-w-md mx-auto text-left space-y-2 mb-5 text-base">
-                            <div class="flex items-baseline">
-                                <span class="w-16 text-sm">That</span>
-                                <input type="text" name="first_name" value="{{ $record->first_name }}" 
-                                       class="flex-1 border-b border-black font-bold px-2 uppercase text-base bg-transparent focus:outline-none">
-                                <span> </span>
-                                <input type="text" name="last_name" value="{{ $record->last_name }}" 
-                                       class="flex-1 border-b border-black font-bold px-2 uppercase text-base bg-transparent focus:outline-none">
-                            </div>
-                            <div class="flex items-baseline">
-                                <span class="w-16 text-sm">Child of</span>
-                                <input type="text" name="father_name" value="{{ $record->father_name }}" 
-                                       class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
-                            </div>
-                            <div class="flex items-baseline">
-                                <span class="w-16 text-sm">And</span>
-                                <input type="text" name="mother_name" value="{{ $record->mother_name }}" 
-                                       class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
-                            </div>
-                        </div>
-
-                        <!-- Sacramental Context - Compact -->
+<!-- Identity Section -->
+<div class="max-w-lg mx-auto text-left space-y-2 mb-5 text-base">
+    <div class="flex items-baseline">
+        <span class="w-16 text-sm shrink-0">That</span>
+        <input type="text" name="full_name"
+               value="{{ trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '')) }}"
+               class="flex-1 border-b border-black font-bold px-2 uppercase text-base bg-transparent focus:outline-none tracking-wide">
+    </div>
+    <div class="flex items-baseline">
+        <span class="w-16 text-sm shrink-0">Child of</span>
+        <input type="text" name="father_name" value="{{ $record->father_name }}" 
+               class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
+    </div>
+    <div class="flex items-baseline">
+        <span class="w-16 text-sm shrink-0">And</span>
+        <input type="text" name="mother_name" value="{{ $record->mother_name }}" 
+               class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
+    </div>
+</div>
+                        <!-- Sacramental Context -->
                         <div class="space-y-2 mb-4">
                             <p class="text-sm font-bold tracking-widest">RECEIVED</p>
                             <p class="text-lg font-bold italic" style="font-family: 'Playfair Display', serif;">The Holy Sacrament of Confirmation</p>
@@ -145,7 +146,7 @@
                             <p class="text-xs border-b border-black inline-block px-3 block w-max mx-auto">Alcala, Pangasinan</p>
                         </div>
 
-                        <!-- Event Details - Compact -->
+                        <!-- Event Details -->
                         <div class="space-y-2 max-w-md mx-auto text-base">
                             <div class="flex justify-center items-baseline gap-2">
                                 <span class="text-sm">On</span>
@@ -165,7 +166,7 @@
                         </div>
                     </div>
 
-                    <!-- Footer Section - Compact -->
+                    <!-- Footer Section -->
                     <div class="w-full mt-4">
                         <div class="flex justify-between items-end mb-4">
                             <!-- Archive Reference -->
@@ -185,16 +186,16 @@
                                 <p class="text-sm mb-2">Date: <span class="border-b border-black px-3 font-bold">{{ now()->format('F d, Y') }}</span></p>
                                 <div class="flex flex-col items-center">
                                   @php
-    $url = route('records.verify', ['type' => 'confirmation', 'id' => $record->id]);
-    $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode($url) . "&size=55&margin=0";
-@endphp
-                                    <img src="{{ $qrCodeUrl }}" alt="Verify" class="border p-0.5 bg-white w-12 h-12 shadow-sm">
-                                    <p class="text-[6px] uppercase font-black mt-0.5 text-gray-400">Verify</p>
+                                    $url = route('records.verify', ['type' => 'confirmation', 'id' => $record->id]);
+                                    $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode($url) . "&size=90&margin=0";
+                                  @endphp
+                                    <img src="{{ $qrCodeUrl }}" alt="Verify" class="border p-0.5 bg-white w-24 h-24 shadow-sm">
+                                    <p class="text-[7px] uppercase font-black mt-0.5 text-gray-500">Scan to Verify</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Priest Signature - Compact -->
+                        <!-- Priest Signature -->
                         <div class="text-center">
                             <div class="inline-block border-b border-black px-6">
                                 <input type="text" name="minister_signature" value="{{ $record->minister_name ?? 'REV. FR. ELISAR CHRISTOPHER M. ITCHON' }}" 

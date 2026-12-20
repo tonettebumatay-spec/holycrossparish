@@ -53,7 +53,11 @@
         
         input, select {
             transition: all 0.2s ease;
-            background: transparent;
+            border: none !important;
+            border-bottom: 1px solid #9ca3af !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            padding: 0 !important;
         }
         
         input:hover, select:hover {
@@ -96,7 +100,7 @@
                 
                 <!-- Header with Logos -->
                 <div class="flex justify-between items-center mb-6 print:mb-3 px-4">
-                    <!-- LEFT: Parish Logo (holylogo.png) -->
+                    <!-- LEFT: Parish Logo -->
                     <div class="w-16 h-16 print:w-12 print:h-12 flex items-center justify-center">
                         <img src="{{ asset('images/holylogo.png') }}" alt="Parish Logo" class="object-contain max-h-full max-w-full rounded-full border border-gold/30 p-0.5" onerror="this.src='/baprec.png'">
                     </div>
@@ -108,7 +112,7 @@
                         <p class="text-[10px] print:text-[8px] tracking-wide text-gray-600">Alcala, Pangasinan 2425</p>
                     </div>
                     
-                    <!-- RIGHT: Diocese Logo (dialogo.png) -->
+                    <!-- RIGHT: Diocese Logo -->
                     <div class="w-16 h-16 print:w-12 print:h-12 flex items-center justify-center">
                         <img src="{{ asset('images/diologo.png') }}" alt="Diocese Logo" class="object-contain max-h-full max-w-full rounded-full border border-gold/30 p-0.5" onerror="this.style.display='none'">
                     </div>
@@ -189,10 +193,10 @@
                 <div class="mt-4 print:mt-2 flex justify-end">
                     <div class="flex flex-col items-center">
                         @php 
-                           $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'communion', 'id' => $record->id])) . "&size=50&margin=0";
+                           $qrCodeUrl = "https://quickchart.io/qr?text=" . urlencode(route('records.verify', ['type' => 'communion', 'id' => $record->id])) . "&size=90&margin=0";
                         @endphp
-                        <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="45" height="45" class="print:w-10 print:h-10">
-                        <p class="text-[6px] print:text-[5px] uppercase font-bold mt-0.5 text-gray-400">Scan to Verify</p>
+                        <img src="{{ $qrCodeUrl }}" alt="Verify QR" width="90" height="90" class="print:w-20 print:h-20">
+                        <p class="text-[7px] print:text-[6px] uppercase font-bold mt-0.5 text-gray-500">Scan to Verify</p>
                     </div>
                 </div>
 
