@@ -319,7 +319,9 @@ class RecordController extends Controller
         }
 
         if ($category === 'confirmation') {
-            $candidateName = trim((string) $request->input('candidate_name'));
+            // Support both full_name (from certificate) and candidate_name (from edit form)
+            $nameInput = $request->input('full_name') ?? $request->input('candidate_name');
+            $candidateName = trim((string) $nameInput);
             $parts = preg_split('/\s+/', $candidateName);
             $firstName = $parts[0] ?? null;
             $middleName = null;
@@ -335,6 +337,19 @@ class RecordController extends Controller
                 $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
             }
 
+            // Parse confirmation_date from text (M d, Y) to Y-m-d
+            $confirmationDate = trim((string) $request->input('confirmation_date'));
+            if ($confirmationDate !== '') {
+                try {
+                    $parsed = \Carbon\Carbon::parse($confirmationDate)->format('Y-m-d');
+                    $request->merge(['confirmation_date' => $parsed]);
+                } catch (\Exception $e) {
+                    $request->merge(['confirmation_date' => null]);
+                }
+            } else {
+                $request->merge(['confirmation_date' => null]);
+            }
+
             $request->merge([
                 'first_name' => $firstName,
                 'middle_name' => $middleName,
@@ -345,6 +360,7 @@ class RecordController extends Controller
                 ),
                 'birthplace' => $request->input('birthplace') ?: 'N/A',
             ]);
+            $request->offsetUnset('full_name');
         }
 
         if ($category === 'funeral') {
@@ -416,9 +432,9 @@ class RecordController extends Controller
             $rules['godmother_residence'] = 'nullable|string|max:255';
         } elseif ($category === 'confirmation') {
             $rules['candidate_name'] = 'required|string';
-            $rules['age'] = 'required|integer';
-            $rules['mother_name'] = 'required|string';
-            $rules['minister_name'] = 'required|string';
+            $rules['age'] = 'nullable|integer';
+            $rules['mother_name'] = 'nullable|string';
+            $rules['minister_name'] = 'nullable|string';
             $rules['place_of_baptism'] = 'nullable|string';
             $rules['parish_name'] = 'nullable|string';
             $rules['godfather_name'] = 'nullable|string';

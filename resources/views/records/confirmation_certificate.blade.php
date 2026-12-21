@@ -118,25 +118,26 @@
                         
                         <h3 class="text-md italic font-bold mb-4">This is to Certify</h3>
 
-<!-- Identity Section -->
-<div class="max-w-lg mx-auto text-left space-y-2 mb-5 text-base">
-    <div class="flex items-baseline">
-        <span class="w-16 text-sm shrink-0">That</span>
-        <input type="text" name="full_name"
-               value="{{ trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '')) }}"
-               class="flex-1 border-b border-black font-bold px-2 uppercase text-base bg-transparent focus:outline-none tracking-wide">
-    </div>
-    <div class="flex items-baseline">
-        <span class="w-16 text-sm shrink-0">Child of</span>
-        <input type="text" name="father_name" value="{{ $record->father_name }}" 
-               class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
-    </div>
-    <div class="flex items-baseline">
-        <span class="w-16 text-sm shrink-0">And</span>
-        <input type="text" name="mother_name" value="{{ $record->mother_name }}" 
-               class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
-    </div>
-</div>
+                        <!-- Identity Section -->
+                        <div class="max-w-lg mx-auto text-left space-y-2 mb-5 text-base">
+                            <div class="flex items-baseline">
+                                <span class="w-16 text-sm shrink-0">That</span>
+                                <input type="text" name="full_name"
+                                       value="{{ trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '')) }}"
+                                       class="flex-1 border-b border-black font-bold px-2 uppercase text-base bg-transparent focus:outline-none tracking-wide">
+                            </div>
+                            <div class="flex items-baseline">
+                                <span class="w-16 text-sm shrink-0">Child of</span>
+                                <input type="text" name="father_name" value="{{ $record->father_name }}" 
+                                       class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
+                            </div>
+                            <div class="flex items-baseline">
+                                <span class="w-16 text-sm shrink-0">And</span>
+                                <input type="text" name="mother_name" value="{{ $record->mother_name }}" 
+                                       class="flex-1 border-b border-black px-2 uppercase bg-transparent focus:outline-none">
+                            </div>
+                        </div>
+
                         <!-- Sacramental Context -->
                         <div class="space-y-2 mb-4">
                             <p class="text-sm font-bold tracking-widest">RECEIVED</p>
@@ -150,7 +151,8 @@
                         <div class="space-y-2 max-w-md mx-auto text-base">
                             <div class="flex justify-center items-baseline gap-2">
                                 <span class="text-sm">On</span>
-                                <input type="date" name="confirmation_date" value="{{ $record->confirmation_date ? \Carbon\Carbon::parse($record->confirmation_date)->format('Y-m-d') : ($record->year && $record->month_day ? \Carbon\Carbon::parse($record->month_day . ' ' . $record->year)->format('Y-m-d') : '') }}" 
+                                <input type="text" name="confirmation_date" 
+                                       value="{{ $record->confirmation_date ? \Carbon\Carbon::parse($record->confirmation_date)->format('M d, Y') : ($record->year && $record->month_day ? \Carbon\Carbon::parse($record->month_day . ' ' . $record->year)->format('M d, Y') : '') }}" 
                                        class="border-b border-black px-3 font-bold uppercase bg-transparent focus:outline-none text-sm">
                             </div>
                             <div class="flex justify-center items-baseline gap-2">

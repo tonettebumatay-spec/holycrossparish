@@ -52,17 +52,17 @@
                                 {{ $record->first_name }}
                                 @if($record->middle_name) {{ $record->middle_name }} @endif
                                 {{ $record->last_name }}
-                                <span class="block text-[10px] font-normal text-gray-400 italic lowercase tracking-tight">born in {{ $record->birthplace }}</span>
+                                <span class="block text-[10px] font-normal text-gray-400 italic lowercase tracking-tight">born in {{ $record->birthplace ?? 'N/A' }}</span>
                             </td>
-                            <td class="px-4 py-4 text-xs text-gray-600">{{ $record->age }}</td>
+                            <td class="px-4 py-4 text-xs text-gray-600">{{ $record->age ?? 'N/A' }}</td>
                             <td class="px-6 py-4 text-xs text-gray-500 uppercase leading-relaxed">
-                                <span class="font-bold text-gray-700">F:</span> {{ $record->father_name }} <br>
-                                <span class="font-bold text-gray-700">M:</span> {{ $record->mother_name }}
+                                <span class="font-bold text-gray-700">F:</span> {{ $record->father_name ?? 'N/A' }} <br>
+                                <span class="font-bold text-gray-700">M:</span> {{ $record->mother_name ?? 'N/A' }}
                             </td>
                             <td class="px-6 py-4 text-[11px] text-gray-500 uppercase truncate max-w-[200px]">
-                                {{ $record->sponsors }}
+                                {{ $record->sponsors ?? 'N/A' }}
                             </td>
-                            <td class="px-6 py-4 text-xs font-medium uppercase italic">{{ $record->minister_name }}</td>
+                            <td class="px-6 py-4 text-xs font-medium uppercase italic">{{ $record->minister_name ?? 'N/A' }}</td>
                             <td class="px-4 py-4 text-right">
                                 <div class="flex items-center justify-end gap-4">
                                     <a href="{{ route('records.confirmation.show', $record->id) }}" 
@@ -107,6 +107,17 @@
                     <button @click="openConfirmation = false" class="text-gray-300 hover:text-black transition text-3xl font-light">&times;</button>
                 </div>
 
+                @if ($errors->any())
+                    <div class="bg-red-50 border border-red-200 text-red-800 rounded px-4 py-3 mb-4">
+                        <div class="font-bold text-sm mb-2">Please fix the following:</div>
+                        <ul class="list-disc pl-5 text-sm">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
                 <form action="{{ route('records.store') }}" method="POST" class="space-y-8">
                     @csrf
                     <input type="hidden" name="category" value="Confirmation">
@@ -141,15 +152,15 @@
                                 <input type="text" name="last_name" placeholder="Surname" required class="w-full border-gray-200 text-sm uppercase italic">
                             </div>
                             <div class="grid grid-cols-2 gap-4">
-                                <input type="number" name="age" placeholder="Age" required class="w-full border-gray-200 text-sm">
-                                <input type="text" name="birthplace" placeholder="Birthplace" required class="w-full border-gray-200 text-sm uppercase">
+                                <input type="number" name="age" placeholder="Age" class="w-full border-gray-200 text-sm">
+                                <input type="text" name="birthplace" placeholder="Birthplace" class="w-full border-gray-200 text-sm uppercase">
                             </div>
                         </div>
 
                         <div class="space-y-4">
                             <h4 class="text-[11px] font-black uppercase text-[#1a202c] tracking-widest border-l-4 border-[#1a202c] pl-3">Parents</h4>
-                            <input type="text" name="father_name" placeholder="Father's Name" required class="w-full border-gray-200 text-sm uppercase">
-                            <input type="text" name="mother_name" placeholder="Mother's Name" required class="w-full border-gray-200 text-sm uppercase">
+                            <input type="text" name="father_name" placeholder="Father's Name" class="w-full border-gray-200 text-sm uppercase">
+                            <input type="text" name="mother_name" placeholder="Mother's Name" class="w-full border-gray-200 text-sm uppercase">
                             <textarea name="parents_residence" placeholder="Residence" rows="2" class="w-full border-gray-200 text-sm italic"></textarea>
                         </div>
                     </div>
@@ -162,7 +173,7 @@
                             </div>
                             <div class="flex flex-col justify-center">
                                 <label class="block text-[10px] font-black uppercase text-gray-400 mb-3 tracking-[0.2em]">Officiating Minister</label>
-                                <input type="text" name="minister_name" required class="w-full bg-white/5 border border-white/10 rounded-sm text-sm text-white py-4 px-4 uppercase font-black italic tracking-widest">
+                                <input type="text" name="minister_name" class="w-full bg-white/5 border border-white/10 rounded-sm text-sm text-white py-4 px-4 uppercase font-black italic tracking-widest">
                             </div>
                         </div>
                     </div>
