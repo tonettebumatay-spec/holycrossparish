@@ -47,11 +47,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -188,11 +188,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -269,11 +269,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Year</label>
@@ -396,11 +396,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Year</label>
@@ -543,11 +543,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>

@@ -16,7 +16,42 @@
 
             <div class="text-center mb-10">
                 <h2 class="text-7xl font-black text-[#1a202c] tracking-[0.15em] uppercase italic">HOLY CROSS ARCHIVES</h2>
-                <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">WEDDING — BOOK {{ $bookNumber }}</p>
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">WEDDING — BOOK {{ $bookNumber }} · PAGE {{ $pageNumber }}</p>
+            </div>
+
+            <!-- Page Navigation (Option A) -->
+            <div class="flex justify-center items-center gap-4 mb-6">
+                @if($pageNumber > 1)
+                    <a href="{{ route('records.index', ['category' => 'wedding', 'book_number' => $bookNumber, 'page' => $pageNumber - 1]) }}" 
+                       class="border border-gray-400 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition">
+                        ← Prev
+                    </a>
+                @else
+                    <span class="border border-gray-200 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest text-gray-300 cursor-not-allowed">
+                        ← Prev
+                    </span>
+                @endif
+
+                <form method="GET" action="{{ route('records.index') }}" class="flex items-center gap-2">
+                    <input type="hidden" name="category" value="wedding">
+                    <input type="hidden" name="book_number" value="{{ $bookNumber }}">
+                    <span class="text-xs font-bold uppercase text-gray-500">Page</span>
+                    <input type="number" name="page" value="{{ $pageNumber }}" min="1" max="{{ $totalPages }}"
+                           onchange="this.form.submit()"
+                           class="w-20 border border-gray-300 rounded-full px-3 py-1.5 text-sm text-center font-bold focus:outline-none focus:border-[#4d290a]">
+                    <span class="text-xs font-bold text-gray-500">/ {{ $totalPages }}</span>
+                </form>
+
+                @if($pageNumber < $totalPages)
+                    <a href="{{ route('records.index', ['category' => 'wedding', 'book_number' => $bookNumber, 'page' => $pageNumber + 1]) }}" 
+                       class="border border-gray-400 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition">
+                        Next →
+                    </a>
+                @else
+                    <span class="border border-gray-200 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest text-gray-300 cursor-not-allowed">
+                        Next →
+                    </span>
+                @endif
             </div>
 
             <!-- Client-side Search Bar (Centered, pareho sa Wedding) -->
@@ -107,11 +142,11 @@
                         </div>
                         <div>
                             <label class="block text-[10px] font-black uppercase text-gray-400 mb-2 tracking-widest">Page No.</label>
-                            <input type="number" name="page_number" required class="w-full border-gray-200 text-sm focus:ring-[#1a202c]">
+                            <input type="number" name="page_number" required min="1" max="200" class="w-full border-gray-200 text-sm focus:ring-[#1a202c]">
                         </div>
                         <div>
                             <label class="block text-[10px] font-black uppercase text-gray-400 mb-2 tracking-widest">Line No.</label>
-                            <input type="number" name="line_number" required class="w-full border-gray-200 text-sm focus:ring-[#1a202c]">
+                            <input type="number" name="line_number" required min="1" max="10" class="w-full border-gray-200 text-sm focus:ring-[#1a202c]">
                         </div>
                     </div>
 

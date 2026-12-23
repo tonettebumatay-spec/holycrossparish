@@ -23,41 +23,45 @@ class RecordController extends Controller
         $book_number = $request->query('book_number');
 
         if ($category && $book_number !== null) {
-            $title = strtoupper($category) . ' BOOK ' . $book_number;
+            $pageNumber = (int) $request->query('page', 1);
+            $pageNumber = max(1, min(200, $pageNumber));
+            $totalPages = 200;
+
+            $title = strtoupper($category) . ' BOOK ' . $book_number . ' — PAGE ' . $pageNumber;
             $records = collect(); 
 
             switch (strtolower($category)) {
                 case 'baptism':
                     $records = Baptism::where('book_number', $book_number)
-                        ->orderBy('page_number', 'asc')
+                        ->where('page_number', $pageNumber)
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'communion':
                     $records = Communion::where('book_number', $book_number)
-                        ->orderBy('page_number', 'asc')
+                        ->where('page_number', $pageNumber)
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'confirmation':
                     $records = Confirmation::where('book_number', $book_number)
-                        ->orderBy('page_number', 'asc')
+                        ->where('page_number', $pageNumber)
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'wedding':
                     $records = Wedding::where('book_number', $book_number)
-                        ->orderBy('page_number', 'asc')
+                        ->where('page_number', $pageNumber)
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'funeral':
                     $records = Funeral::where('book_number', $book_number)
-                        ->orderBy('page_number', 'asc')
+                        ->where('page_number', $pageNumber)
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
@@ -73,6 +77,8 @@ class RecordController extends Controller
             return view($viewName, [
                 'category' => $category,
                 'bookNumber' => $book_number,
+                'pageNumber' => $pageNumber,
+                'totalPages' => $totalPages,
                 'title' => $title,
                 'records' => $records, 
             ]);
@@ -413,9 +419,9 @@ class RecordController extends Controller
         
         $rules = [
             'category' => 'required|string',
-            'book_number' => 'required|integer',
-            'page_number' => 'required|integer',
-            'line_number' => 'required|integer',
+            'book_number' => 'required|integer|between:1,24',
+            'page_number' => 'required|integer|between:1,200',
+            'line_number' => 'required|integer|between:1,10',
         ];
 
         if ($category === 'baptism') {
@@ -605,7 +611,7 @@ class RecordController extends Controller
 
         $model->fill($saveData)->save();
 
-        return redirect()->route('records.index', ['category' => $category, 'book_number' => $request->book_number])
+        return redirect()->route('records.index', ['category' => $category, 'book_number' => $request->book_number, 'page' => $request->page_number])
                          ->with('success', 'Record successfully saved!');
     }
 
