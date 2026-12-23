@@ -286,43 +286,43 @@ class RecordController extends Controller
 
         // Handle splits/merges
         if ($category === 'baptism') {
-            $candidateName = trim((string) $request->input('candidate_name'));
-            $parts = preg_split('/\s+/', $candidateName);
-            $firstName = $parts[0] ?? null;
-            $middleName = null;
-            $lastName = null;
-            if (count($parts) === 1) {
-                $firstName = $parts[0];
-            } elseif (count($parts) === 2) {
-                $firstName = $parts[0];
-                $lastName = $parts[1];
-            } else {
-                $firstName = $parts[0];
-                $lastName = $parts[count($parts) - 1];
-                $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
-            }
+    $candidateName = trim((string) $request->input('candidate_name'));
+    $parts = preg_split('/\s+/', $candidateName);
+    $firstName = $parts[0] ?? null;
+    $middleName = null;
+    $lastName = null;
+    if (count($parts) === 1) {
+        $firstName = $parts[0];
+    } elseif (count($parts) === 2) {
+        $firstName = $parts[0];
+        $lastName = $parts[1];
+    } else {
+        $firstName = $parts[0];
+        $lastName = $parts[count($parts) - 1];
+        $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
+    }
 
-            $godfather = trim((string) $request->input('godfather'));
-            $godfatherRes = trim((string) $request->input('godfather_residence'));
-            if ($godfatherRes !== '') {
-                $godfather = trim($godfather . ($godfather !== '' ? ' — ' : '') . $godfatherRes);
-            }
-            $godmother = trim((string) $request->input('godmother'));
-            $godmotherRes = trim((string) $request->input('godmother_residence'));
-            if ($godmotherRes !== '') {
-                $godmother = trim($godmother . ($godmother !== '' ? ' — ' : '') . $godmotherRes);
-            }
+    $godfather = trim((string) $request->input('godfather'));
+    $godfatherRes = trim((string) $request->input('godfather_residence'));
+    if ($godfatherRes !== '') {
+        $godfather = trim($godfather . ($godfather !== '' ? ' — ' : '') . $godfatherRes);
+    }
+    $godmother = trim((string) $request->input('godmother'));
+    $godmotherRes = trim((string) $request->input('godmother_residence'));
+    if ($godmotherRes !== '') {
+        $godmother = trim($godmother . ($godmother !== '' ? ' — ' : '') . $godmotherRes);
+    }
 
-            $request->merge([
-                'first_name' => $firstName,
-                'middle_name' => $middleName,
-                'last_name' => $lastName,
-                'mother_maiden_name' => $request->input('mother_name'),
-                'residence' => $request->input('residence') ?: 'N/A',
-                'godfather' => $godfather,
-                'godmother' => $godmother,
-            ]);
-        }
+    $request->merge([
+        'first_name' => $firstName,
+        'middle_name' => $middleName,
+        'last_name' => $lastName,
+        'mother_maiden_name' => $request->input('mother_name'),
+        'residence' => $request->input('residence') ?: 'N/A',
+        'godfather' => $godfather,
+        'godmother' => $godmother,
+    ]);
+}
 
         if ($category === 'confirmation') {
             // Support both full_name (from certificate) and candidate_name (from edit form)

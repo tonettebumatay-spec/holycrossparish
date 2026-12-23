@@ -128,28 +128,36 @@
                     </div>
                 </div>
 
-                <!-- V. SPONSORS -->
-                <div>
-                    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">V. SPONSORS</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
-                            <input type="text" name="godfather" value="{{ $record->godfather }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
-                            <input type="text" name="godfather_residence" value="{{ $record->godfather_residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
-                            <input type="text" name="godmother" value="{{ $record->godmother }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
-                            <input type="text" name="godmother_residence" value="{{ $record->godmother_residence ?? '' }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                        </div>
-                    </div>
-                </div>
+  <!-- V. SPONSORS -->
+<div>
+    <h3 class="text-md font-bold text-gray-800 border-l-4 border-[#6c4b3e] pl-3 mb-5 uppercase tracking-wide">V. SPONSORS</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        @php
+            $godfatherParts = explode(' — ', $record->godfather ?? '');
+            $godfatherName = trim($godfatherParts[0] ?? '');
+            $godfatherRes = trim($godfatherParts[1] ?? ($record->godfather_residence ?? ''));
+            $godmotherParts = explode(' — ', $record->godmother ?? '');
+            $godmotherName = trim($godmotherParts[0] ?? '');
+            $godmotherRes = trim($godmotherParts[1] ?? ($record->godmother_residence ?? ''));
+        @endphp
+        <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
+            <input type="text" name="godfather" value="{{ $godfatherName }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
+            <input type="text" name="godfather_residence" value="{{ $godfatherRes }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
+            <input type="text" name="godmother" value="{{ $godmotherName }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+        </div>
+        <div>
+            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
+            <input type="text" name="godmother_residence" value="{{ $godmotherRes }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+        </div>
+    </div>
+</div>
 
                 <!-- VI. NAME OF MINISTER & REMARKS -->
                 <div>

@@ -119,12 +119,18 @@
                             </div>
                             @endforeach
                             
-                            <!-- Godparents - Hiwalay na lines -->
+                            <!-- Godparents - Hiwalay na lines (name lang, walang residence) -->
                             <div class="flex items-start">
                                 <span class="w-32 text-gray-700 font-medium pt-0.5 shrink-0">Godparents:</span>
                                 <div class="flex-1 flex flex-col space-y-3.5">
-                                    <input type="text" name="godfather" value="{{ $record->godfather }}" placeholder="Godfather" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
-                                    <input type="text" name="godmother" value="{{ $record->godmother }}" placeholder="Godmother" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
+                                    @php
+                                        $gfRaw = (string) ($record->godfather ?? '');
+                                        $gmRaw = (string) ($record->godmother ?? '');
+                                        $godfatherName = trim(preg_split('/\s*[—–-]\s*/u', $gfRaw, 2)[0] ?? '');
+                                        $godmotherName = trim(preg_split('/\s*[—–-]\s*/u', $gmRaw, 2)[0] ?? '');
+                                    @endphp
+                                    <input type="text" name="godfather" value="{{ $godfatherName }}" placeholder="Godfather" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
+                                    <input type="text" name="godmother" value="{{ $godmotherName }}" placeholder="Godmother" class="w-full border-b border-gray-400 border-t-0 border-l-0 border-r-0 focus:outline-none focus:ring-0 uppercase py-0 m-0 bg-transparent text-xs text-gray-900 font-sans tracking-wide leading-none">
                                 </div>
                             </div>
                         </div>
