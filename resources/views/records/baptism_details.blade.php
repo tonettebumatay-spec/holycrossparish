@@ -16,7 +16,6 @@
 
             <div class="text-center mb-10">
                 <h2 class="text-7xl font-black text-[#1a202c] tracking-[0.15em] uppercase italic leading-none">HOLY CROSS ARCHIVES</h2>
-                {{-- ✅ Tinanggal ang "· PAGE {{ $pageNumber }}" --}}
                 <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">BAPTISM — BOOK {{ $bookNumber }}</p>
             </div>
 
@@ -127,6 +126,7 @@
             const LINES_PER_PAGE = 10;
             const TOTAL_PAGES = 200;
             let currentPage = 1;
+            let savedPage = 1;
             let searchTerm = '';
 
             function getRows() {
@@ -137,24 +137,23 @@
                 const rows = getRows();
                 const term = searchTerm.toLowerCase().trim();
 
-                // Filter rows by search term
                 const filtered = rows.filter(row => {
                     if (term === '') return true;
                     const searchable = (row.getAttribute('data-search') || '').toLowerCase();
                     return searchable.includes(term);
                 });
 
-                // If searching, show ALL matching rows (ignore page pagination)
                 if (term !== '') {
                     rows.forEach(row => row.style.display = 'none');
                     filtered.forEach(row => row.style.display = '');
-                    pageIndicator.textContent = `Search results: ${filtered.length}`;
+                    pageIndicator.textContent = `SEARCH RESULTS: ${filtered.length}`;
                     prevBtn.disabled = true;
                     nextBtn.disabled = true;
                     return;
                 }
 
-                // Normal pagination: show rows for current page only
+                currentPage = savedPage;
+
                 const start = (currentPage - 1) * LINES_PER_PAGE;
                 const end = start + LINES_PER_PAGE;
 
@@ -168,26 +167,33 @@
             }
 
             searchInput.addEventListener('input', function () {
-                searchTerm = this.value;
-                currentPage = 1; // Reset to page 1 when searching
+                const newTerm = this.value;
+                if (searchTerm === '' && newTerm !== '') {
+                    savedPage = currentPage;
+                }
+                if (newTerm === '') {
+                    currentPage = savedPage;
+                }
+                searchTerm = newTerm;
                 render();
             });
 
             prevBtn.addEventListener('click', function () {
-                if (currentPage > 1) {
+                if (searchTerm === '' && currentPage > 1) {
                     currentPage--;
+                    savedPage = currentPage;
                     render();
                 }
             });
 
             nextBtn.addEventListener('click', function () {
-                if (currentPage < TOTAL_PAGES) {
+                if (searchTerm === '' && currentPage < TOTAL_PAGES) {
                     currentPage++;
+                    savedPage = currentPage;
                     render();
                 }
             });
 
-            // Initialize
             render();
         });
     </script>

@@ -16,7 +16,6 @@
 
             <div class="text-center mb-10">
                 <h2 class="text-7xl font-black text-[#1a202c] tracking-[0.15em] uppercase italic">HOLY CROSS ARCHIVES</h2>
-                {{-- ✅ Tinanggal ang "· PAGE {{ $pageNumber }}" --}}
                 <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">CONFIRMATION — BOOK {{ $bookNumber }}</p>
             </div>
 
@@ -88,7 +87,6 @@
                                        class="text-[10px] font-black uppercase text-blue-600 hover:underline">
                                         EDIT
                                     </a>
-                                    {{-- ✅ FIXED: Tamang route + hidden inputs --}}
                                     <form action="{{ route('records.destroy', $record->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this record?')">
                                         @csrf
                                         @method('DELETE')
@@ -217,6 +215,7 @@
             const LINES_PER_PAGE = 10;
             const TOTAL_PAGES = 200;
             let currentPage = 1;
+            let savedPage = 1;
             let searchTerm = '';
 
             function getRows() {
@@ -236,11 +235,13 @@
                 if (term !== '') {
                     rows.forEach(row => row.style.display = 'none');
                     filtered.forEach(row => row.style.display = '');
-                    pageIndicator.textContent = `Search results: ${filtered.length}`;
+                    pageIndicator.textContent = `SEARCH RESULTS: ${filtered.length}`;
                     prevBtn.disabled = true;
                     nextBtn.disabled = true;
                     return;
                 }
+
+                currentPage = savedPage;
 
                 const start = (currentPage - 1) * LINES_PER_PAGE;
                 const end = start + LINES_PER_PAGE;
@@ -255,21 +256,29 @@
             }
 
             searchInput.addEventListener('input', function () {
-                searchTerm = this.value;
-                currentPage = 1;
+                const newTerm = this.value;
+                if (searchTerm === '' && newTerm !== '') {
+                    savedPage = currentPage;
+                }
+                if (newTerm === '') {
+                    currentPage = savedPage;
+                }
+                searchTerm = newTerm;
                 render();
             });
 
             prevBtn.addEventListener('click', function () {
-                if (currentPage > 1) {
+                if (searchTerm === '' && currentPage > 1) {
                     currentPage--;
+                    savedPage = currentPage;
                     render();
                 }
             });
 
             nextBtn.addEventListener('click', function () {
-                if (currentPage < TOTAL_PAGES) {
+                if (searchTerm === '' && currentPage < TOTAL_PAGES) {
                     currentPage++;
+                    savedPage = currentPage;
                     render();
                 }
             });
