@@ -141,10 +141,9 @@
             const pageIndicator = document.getElementById('page-indicator');
             if (!searchInput || !tbody) return;
 
-            const LINES_PER_PAGE = 10;
             const TOTAL_PAGES = 200;
-            let currentPage = 1;
-            let savedPage = 1;
+            let currentPage = {{ $pageNumber ?? 1 }};
+            let savedPage = {{ $pageNumber ?? 1 }};
             let searchTerm = '';
 
             function getRows() {
@@ -155,13 +154,11 @@
                 const rows = getRows();
                 const term = searchTerm.toLowerCase().trim();
 
-                const filtered = rows.filter(row => {
-                    if (term === '') return true;
-                    const searchable = (row.getAttribute('data-search') || '').toLowerCase();
-                    return searchable.includes(term);
-                });
-
                 if (term !== '') {
+                    const filtered = rows.filter(row => {
+                        const searchable = (row.getAttribute('data-search') || '').toLowerCase();
+                        return searchable.includes(term);
+                    });
                     rows.forEach(row => row.style.display = 'none');
                     filtered.forEach(row => row.style.display = '');
                     pageIndicator.textContent = `SEARCH RESULTS: ${filtered.length}`;
@@ -172,11 +169,9 @@
 
                 currentPage = savedPage;
 
-                const start = (currentPage - 1) * LINES_PER_PAGE;
-                const end = start + LINES_PER_PAGE;
-
-                rows.forEach((row, index) => {
-                    row.style.display = (index >= start && index < end) ? '' : 'none';
+                rows.forEach(row => {
+                    const rowPage = parseInt(row.getAttribute('data-page') || '1', 10);
+                    row.style.display = (rowPage === currentPage) ? '' : 'none';
                 });
 
                 pageIndicator.textContent = `Page ${currentPage} / ${TOTAL_PAGES}`;
