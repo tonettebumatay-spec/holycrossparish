@@ -16,42 +16,21 @@
 
             <div class="text-center mb-10">
                 <h2 class="text-7xl font-black text-[#1a202c] tracking-[0.15em] uppercase italic leading-none">HOLY CROSS ARCHIVES</h2>
-                <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">BAPTISM — BOOK {{ $bookNumber }} · PAGE {{ $pageNumber }}</p>
+                {{-- ✅ Tinanggal ang "· PAGE {{ $pageNumber }}" --}}
+                <p class="text-sm font-bold text-gray-500 uppercase tracking-[0.4em] mt-4">BAPTISM — BOOK {{ $bookNumber }}</p>
             </div>
 
-            <!-- Page Navigation (Option A) -->
+            <!-- Client-Side Page Navigation (Option X) -->
             <div class="flex justify-center items-center gap-4 mb-6">
-                @if($pageNumber > 1)
-                    <a href="{{ route('records.index', ['category' => 'baptism', 'book_number' => $bookNumber, 'page' => $pageNumber - 1]) }}" 
-                       class="border border-gray-400 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition">
-                        ← Prev
-                    </a>
-                @else
-                    <span class="border border-gray-200 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest text-gray-300 cursor-not-allowed">
-                        ← Prev
-                    </span>
-                @endif
-
-                <form method="GET" action="{{ route('records.index') }}" class="flex items-center gap-2">
-                    <input type="hidden" name="category" value="baptism">
-                    <input type="hidden" name="book_number" value="{{ $bookNumber }}">
-                    <span class="text-xs font-bold uppercase text-gray-500">Page</span>
-                    <input type="number" name="page" value="{{ $pageNumber }}" min="1" max="{{ $totalPages }}"
-                           onchange="this.form.submit()"
-                           class="w-20 border border-gray-300 rounded-full px-3 py-1.5 text-sm text-center font-bold focus:outline-none focus:border-[#4d290a]">
-                    <span class="text-xs font-bold text-gray-500">/ {{ $totalPages }}</span>
-                </form>
-
-                @if($pageNumber < $totalPages)
-                    <a href="{{ route('records.index', ['category' => 'baptism', 'book_number' => $bookNumber, 'page' => $pageNumber + 1]) }}" 
-                       class="border border-gray-400 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition">
-                        Next →
-                    </a>
-                @else
-                    <span class="border border-gray-200 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest text-gray-300 cursor-not-allowed">
-                        Next →
-                    </span>
-                @endif
+                <button type="button" id="prev-page"
+                        class="border border-gray-400 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition disabled:opacity-30 disabled:cursor-not-allowed">
+                    ← Prev
+                </button>
+                <span id="page-indicator" class="text-xs font-bold uppercase text-gray-500 tracking-widest">Page 1 / 200</span>
+                <button type="button" id="next-page"
+                        class="border border-gray-400 rounded-full px-6 py-2 text-xs font-bold uppercase tracking-widest hover:bg-gray-100 transition disabled:opacity-30 disabled:cursor-not-allowed">
+                    Next →
+                </button>
             </div>
 
             <div class="flex justify-center mb-4">
@@ -75,7 +54,8 @@
                     <tbody class="divide-y divide-gray-100" id="record-tbody">
                         @forelse($records as $record)
                             <tr class="hover:bg-gray-50 transition italic record-row"
-                                data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}">
+                                data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}"
+                                data-page="{{ $record->page_number ?? 1 }}">
                                 <td class="px-6 py-4 text-xs font-bold text-gray-700">
                                     {{ $record->book_number }}/{{ $record->page_number }}/{{ $record->line_number }}
                                 </td>
@@ -114,6 +94,7 @@
                                             @csrf
                                             @method('DELETE')
                                             <input type="hidden" name="category" value="baptism">
+                                            <input type="hidden" name="book_number" value="{{ $bookNumber }}">
                                             <button type="submit" class="text-[#B71C1C] hover:text-red-600 font-black text-xs uppercase tracking-wider transition">
                                                 DELETE
                                             </button>
@@ -138,17 +119,76 @@
         document.addEventListener('DOMContentLoaded', function () {
             const searchInput = document.getElementById('record-search');
             const tbody = document.getElementById('record-tbody');
+            const prevBtn = document.getElementById('prev-page');
+            const nextBtn = document.getElementById('next-page');
+            const pageIndicator = document.getElementById('page-indicator');
             if (!searchInput || !tbody) return;
 
-            searchInput.addEventListener('input', function () {
-                const term = this.value.toLowerCase().trim();
-                const rows = tbody.querySelectorAll('tr.record-row');
-                rows.forEach(row => {
-                    if (row.querySelector('td[colspan]')) return;
-                    const searchable = row.getAttribute('data-search') || '';
-                    row.style.display = (term === '' || searchable.includes(term)) ? '' : 'none';
+            const LINES_PER_PAGE = 10;
+            const TOTAL_PAGES = 200;
+            let currentPage = 1;
+            let searchTerm = '';
+
+            function getRows() {
+                return Array.from(tbody.querySelectorAll('tr.record-row')).filter(row => !row.querySelector('td[colspan]'));
+            }
+
+            function render() {
+                const rows = getRows();
+                const term = searchTerm.toLowerCase().trim();
+
+                // Filter rows by search term
+                const filtered = rows.filter(row => {
+                    if (term === '') return true;
+                    const searchable = (row.getAttribute('data-search') || '').toLowerCase();
+                    return searchable.includes(term);
                 });
+
+                // If searching, show ALL matching rows (ignore page pagination)
+                if (term !== '') {
+                    rows.forEach(row => row.style.display = 'none');
+                    filtered.forEach(row => row.style.display = '');
+                    pageIndicator.textContent = `Search results: ${filtered.length}`;
+                    prevBtn.disabled = true;
+                    nextBtn.disabled = true;
+                    return;
+                }
+
+                // Normal pagination: show rows for current page only
+                const start = (currentPage - 1) * LINES_PER_PAGE;
+                const end = start + LINES_PER_PAGE;
+
+                rows.forEach((row, index) => {
+                    row.style.display = (index >= start && index < end) ? '' : 'none';
+                });
+
+                pageIndicator.textContent = `Page ${currentPage} / ${TOTAL_PAGES}`;
+                prevBtn.disabled = currentPage <= 1;
+                nextBtn.disabled = currentPage >= TOTAL_PAGES;
+            }
+
+            searchInput.addEventListener('input', function () {
+                searchTerm = this.value;
+                currentPage = 1; // Reset to page 1 when searching
+                render();
             });
+
+            prevBtn.addEventListener('click', function () {
+                if (currentPage > 1) {
+                    currentPage--;
+                    render();
+                }
+            });
+
+            nextBtn.addEventListener('click', function () {
+                if (currentPage < TOTAL_PAGES) {
+                    currentPage++;
+                    render();
+                }
+            });
+
+            // Initialize
+            render();
         });
     </script>
 </x-app-layout>

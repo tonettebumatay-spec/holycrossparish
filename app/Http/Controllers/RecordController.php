@@ -21,47 +21,44 @@ class RecordController extends Controller
     {
         $category = $request->query('category');
         $book_number = $request->query('book_number');
+        $pageNumber = (int) $request->query('page', 1);
 
         if ($category && $book_number !== null) {
-            $pageNumber = (int) $request->query('page', 1);
-            $pageNumber = max(1, min(200, $pageNumber));
-            $totalPages = 200;
-
-            $title = strtoupper($category) . ' BOOK ' . $book_number . ' — PAGE ' . $pageNumber;
+            $title = strtoupper($category) . ' BOOK ' . $book_number;
             $records = collect(); 
 
             switch (strtolower($category)) {
                 case 'baptism':
                     $records = Baptism::where('book_number', $book_number)
-                        ->where('page_number', $pageNumber)
+                        ->orderBy('page_number', 'asc')
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'communion':
                     $records = Communion::where('book_number', $book_number)
-                        ->where('page_number', $pageNumber)
+                        ->orderBy('page_number', 'asc')
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'confirmation':
                     $records = Confirmation::where('book_number', $book_number)
-                        ->where('page_number', $pageNumber)
+                        ->orderBy('page_number', 'asc')
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'wedding':
                     $records = Wedding::where('book_number', $book_number)
-                        ->where('page_number', $pageNumber)
+                        ->orderBy('page_number', 'asc')
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
                     break;
                 case 'funeral':
                     $records = Funeral::where('book_number', $book_number)
-                        ->where('page_number', $pageNumber)
+                        ->orderBy('page_number', 'asc')
                         ->orderBy('line_number', 'asc')
                         ->orderBy('id', 'asc')
                         ->get();
@@ -74,13 +71,15 @@ class RecordController extends Controller
                 abort(404, "The layout configuration [{$viewName}.blade.php] for this registry was not found.");
             }
 
+            $totalPages = 200;
+
             return view($viewName, [
                 'category' => $category,
                 'bookNumber' => $book_number,
-                'pageNumber' => $pageNumber,
-                'totalPages' => $totalPages,
                 'title' => $title,
                 'records' => $records, 
+                'pageNumber' => $pageNumber,
+                'totalPages' => $totalPages,
             ]);
         }
 
@@ -286,43 +285,43 @@ class RecordController extends Controller
 
         // Handle splits/merges
         if ($category === 'baptism') {
-    $candidateName = trim((string) $request->input('candidate_name'));
-    $parts = preg_split('/\s+/', $candidateName);
-    $firstName = $parts[0] ?? null;
-    $middleName = null;
-    $lastName = null;
-    if (count($parts) === 1) {
-        $firstName = $parts[0];
-    } elseif (count($parts) === 2) {
-        $firstName = $parts[0];
-        $lastName = $parts[1];
-    } else {
-        $firstName = $parts[0];
-        $lastName = $parts[count($parts) - 1];
-        $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
-    }
+            $candidateName = trim((string) $request->input('candidate_name'));
+            $parts = preg_split('/\s+/', $candidateName);
+            $firstName = $parts[0] ?? null;
+            $middleName = null;
+            $lastName = null;
+            if (count($parts) === 1) {
+                $firstName = $parts[0];
+            } elseif (count($parts) === 2) {
+                $firstName = $parts[0];
+                $lastName = $parts[1];
+            } else {
+                $firstName = $parts[0];
+                $lastName = $parts[count($parts) - 1];
+                $middleName = implode(' ', array_slice($parts, 1, count($parts) - 2));
+            }
 
-    $godfather = trim((string) $request->input('godfather'));
-    $godfatherRes = trim((string) $request->input('godfather_residence'));
-    if ($godfatherRes !== '') {
-        $godfather = trim($godfather . ($godfather !== '' ? ' — ' : '') . $godfatherRes);
-    }
-    $godmother = trim((string) $request->input('godmother'));
-    $godmotherRes = trim((string) $request->input('godmother_residence'));
-    if ($godmotherRes !== '') {
-        $godmother = trim($godmother . ($godmother !== '' ? ' — ' : '') . $godmotherRes);
-    }
+            $godfather = trim((string) $request->input('godfather'));
+            $godfatherRes = trim((string) $request->input('godfather_residence'));
+            if ($godfatherRes !== '') {
+                $godfather = trim($godfather . ($godfather !== '' ? ' — ' : '') . $godfatherRes);
+            }
+            $godmother = trim((string) $request->input('godmother'));
+            $godmotherRes = trim((string) $request->input('godmother_residence'));
+            if ($godmotherRes !== '') {
+                $godmother = trim($godmother . ($godmother !== '' ? ' — ' : '') . $godmotherRes);
+            }
 
-    $request->merge([
-        'first_name' => $firstName,
-        'middle_name' => $middleName,
-        'last_name' => $lastName,
-        'mother_maiden_name' => $request->input('mother_name'),
-        'residence' => $request->input('residence') ?: 'N/A',
-        'godfather' => $godfather,
-        'godmother' => $godmother,
-    ]);
-}
+            $request->merge([
+                'first_name' => $firstName,
+                'middle_name' => $middleName,
+                'last_name' => $lastName,
+                'mother_maiden_name' => $request->input('mother_name'),
+                'residence' => $request->input('residence') ?: 'N/A',
+                'godfather' => $godfather,
+                'godmother' => $godmother,
+            ]);
+        }
 
         if ($category === 'confirmation') {
             // Support both full_name (from certificate) and candidate_name (from edit form)
@@ -397,9 +396,15 @@ class RecordController extends Controller
         }
 
         $record->update($request->except(['_token', '_method', 'category']));
+
+        // Bumalik sa tamang page (page_number ng record)
+        $pageToReturn = $record->page_number ?? 1;
         
-        return redirect()->route('records.index', ['category' => $category, 'book_number' => $request->book_number])
-                         ->with('success', 'Record successfully updated!');
+        return redirect()->route('records.index', [
+            'category' => $category,
+            'book_number' => $request->book_number,
+            'page' => $pageToReturn,
+        ])->with('success', 'Record successfully updated!');
     }
 
     public function destroy($id, Request $request)
@@ -407,9 +412,10 @@ class RecordController extends Controller
         $category = strtolower($request->input('category', $request->query('category', 'baptism')));
         $record = $this->resolveModel($category)->findOrFail($id);
         $bookNumber = $record->book_number ?? $request->input('book_number', $request->query('book_number', 1));
+        $pageNumber = $record->page_number ?? 1;
         $record->delete();
 
-        return redirect()->route('records.index', ['category' => $category, 'book_number' => $bookNumber])
+        return redirect()->route('records.index', ['category' => $category, 'book_number' => $bookNumber, 'page' => $pageNumber])
                          ->with('success', 'Record deleted!');
     }
 
@@ -452,8 +458,16 @@ class RecordController extends Controller
         } elseif ($category === 'wedding') {
             $rules['groom_name'] = 'required|string';
             $rules['groom_age'] = 'required|integer';
+            $rules['groom_status'] = 'required|string';
+            $rules['groom_residence'] = 'required|string';
+            $rules['groom_parents'] = 'required|string';
+            $rules['groom_parents_residence'] = 'required|string';
             $rules['bride_name'] = 'required|string';
             $rules['bride_age'] = 'required|integer';
+            $rules['bride_status'] = 'required|string';
+            $rules['bride_residence'] = 'required|string';
+            $rules['bride_parents'] = 'required|string';
+            $rules['bride_parents_residence'] = 'required|string';
             $rules['minister_name'] = 'required|string';
             $rules['groom_birthplace'] = 'nullable|string';
             $rules['bride_birthplace'] = 'nullable|string';
@@ -611,8 +625,11 @@ class RecordController extends Controller
 
         $model->fill($saveData)->save();
 
-        return redirect()->route('records.index', ['category' => $category, 'book_number' => $request->book_number, 'page' => $request->page_number])
-                         ->with('success', 'Record successfully saved!');
+        return redirect()->route('records.index', [
+            'category' => $category,
+            'book_number' => $request->book_number,
+            'page' => $request->page_number,
+        ])->with('success', 'Record successfully saved!');
     }
 
     private function resolveModel($category)

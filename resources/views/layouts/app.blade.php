@@ -79,7 +79,8 @@
     </div>
 
     <div class="min-h-screen">
-        <header class="bg-white pt-10 pb-6 px-10 border-b border-gray-100">
+        <!-- ✅ SEMI-TRANSPARENT HEADER (kita pa rin ang background photo pero hindi masyadong blurd) -->
+        <header class="bg-white/75 backdrop-blur-[3px] pt-10 pb-6 px-10 border-b border-white/30 shadow-sm">
             <div class="max-w-7xl mx-auto flex justify-between items-start">
                 <div class="flex items-center gap-5">
                     <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center border-4 border-[#4d290a] shadow-sm overflow-hidden">
@@ -87,14 +88,14 @@
                     </div>
                     <div>
                         <h1 class="text-4xl font-bold text-gray-900 tracking-tight">Holy Cross Parish Portal</h1>
-                        <p class="text-gray-500 text-lg mt-2 font-medium">Welcome back, {{ $authUser->name ?? 'User' }}</p>
+                        <p class="text-gray-600 text-lg mt-2 font-medium">Welcome back, {{ $authUser->name ?? 'User' }}</p>
                     </div>
                 </div>
                 
                 <!-- ✅ NOTIFICATION BELL + DROPDOWN + LOGOUT -->
                 <div class="flex items-center gap-4">
                     <div x-data="{ open: false }" class="relative">
-                        <button type="button" @click="open = !open" class="relative p-2 text-gray-600 hover:text-gray-900 transition focus:outline-none" aria-label="Notifications">
+                        <button type="button" @click="open = !open" class="relative p-2 text-gray-700 hover:text-gray-900 transition focus:outline-none" aria-label="Notifications">
                             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
                             </svg>

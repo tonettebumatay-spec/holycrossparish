@@ -15,6 +15,24 @@
                 BACK TO RECORDS
             </a>
         </div>
+
+        {{-- ✅ SINGLE-LINE AUTO-DISMISS ALERT (5 SECONDS) --}}
+        @if ($errors->any())
+            <div id="auto-dismiss-error" 
+                 class="w-full bg-red-50 border border-red-200 text-red-800 rounded px-4 py-3 text-sm font-semibold shadow-sm transition-all duration-500">
+                ⚠️ Please fix: {{ implode(', ', $errors->all()) }}
+            </div>
+            <script>
+                setTimeout(function () {
+                    const alertBox = document.getElementById('auto-dismiss-error');
+                    if (alertBox) {
+                        alertBox.style.opacity = '0';
+                        alertBox.style.transform = 'translateY(-10px)';
+                        setTimeout(() => alertBox.remove(), 500);
+                    }
+                }, 5000); // 5 seconds
+            </script>
+        @endif
         
         @if(strtolower(request('category')) === 'baptism')
             
@@ -24,16 +42,6 @@
 
             <form action="{{ route('records.store') }}" method="POST" class="space-y-8">
 
-                @if ($errors->any())
-                    <div class="bg-red-50 border border-red-200 text-red-800 rounded px-4 py-3">
-                        <div class="font-bold text-sm mb-2">Please fix the following:</div>
-                        <ul class="list-disc pl-5 text-sm">
-                            @foreach ($errors->all() as $error)
-                                <li>{{ $error }}</li>
-                            @endforeach
-                        </ul>
-                    </div>
-                @endif
                 @csrf
                 <input type="hidden" name="category" value="Baptism">
                 <input type="hidden" name="book_number" value="{{ request('book_number') }}">
@@ -47,11 +55,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" value="{{ old('page_number') }}" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" value="{{ old('line_number') }}" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -62,7 +70,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Baptism</label>
-                            <input type="date" name="baptism_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="date" name="baptism_date" value="{{ old('baptism_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -73,7 +81,7 @@
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name and Surname</label>
-                            <input type="text" name="candidate_name" placeholder="Name and Surname" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="candidate_name" value="{{ old('candidate_name') }}" placeholder="Name and Surname" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -84,11 +92,11 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Birth</label>
-                            <input type="date" name="birth_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="date" name="birth_date" value="{{ old('birth_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
-                            <input type="text" name="legitimacy" placeholder="e.g. Legitimate, Illegitimate, Civil, Aglipayan, Natural" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="legitimacy" value="{{ old('legitimacy') }}" placeholder="e.g. Legitimate, Illegitimate, Civil, Aglipayan, Natural" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -99,23 +107,23 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Name and Surname</label>
-                            <input type="text" name="father_name" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="father_name" value="{{ old('father_name') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Birthplace</label>
-                            <input type="text" name="father_birthplace" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="father_birthplace" value="{{ old('father_birthplace') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Name and Surname</label>
-                            <input type="text" name="mother_name" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="mother_name" value="{{ old('mother_name') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Birthplace</label>
-                            <input type="text" name="mother_birthplace" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="mother_birthplace" value="{{ old('mother_birthplace') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
-                            <input type="text" name="residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="residence" value="{{ old('residence') }}" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -126,19 +134,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
-                            <input type="text" name="godfather" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godfather" value="{{ old('godfather') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
-                            <input type="text" name="godfather_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godfather_residence" value="{{ old('godfather_residence') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
-                            <input type="text" name="godmother" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godmother" value="{{ old('godmother') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
-                            <input type="text" name="godmother_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godmother_residence" value="{{ old('godmother_residence') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -149,11 +157,11 @@
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" value="{{ old('minister_name') }}" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks..."></textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks...">{{ old('remarks') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -188,11 +196,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" value="{{ old('page_number') }}" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" value="{{ old('line_number') }}" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -203,15 +211,15 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">First Name</label>
-                            <input type="text" name="first_name" required placeholder="First Name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="first_name" value="{{ old('first_name') }}" required placeholder="First Name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Last Name</label>
-                            <input type="text" name="last_name" required placeholder="Last Name / Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="last_name" value="{{ old('last_name') }}" required placeholder="Last Name / Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Address)</label>
-                            <input type="text" name="residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="residence" value="{{ old('residence') }}" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -222,19 +230,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of First Communion</label>
-                            <input type="date" name="communion_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="date" name="communion_date" value="{{ old('communion_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" value="{{ old('minister_name') }}" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Baptism</label>
-                            <input type="date" name="baptism_date" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="date" name="baptism_date" value="{{ old('baptism_date') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Baptism</label>
-                            <input type="text" name="place_of_baptism" placeholder="Parish Church, Town/City" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="place_of_baptism" value="{{ old('place_of_baptism') }}" placeholder="Parish Church, Town/City" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -269,19 +277,19 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" value="{{ old('page_number') }}" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" value="{{ old('line_number') }}" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Year</label>
-                            <input type="text" name="year" placeholder="e.g. 2026" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="year" value="{{ old('year') }}" placeholder="e.g. 2026" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Month & Day of Confirmation</label>
-                            <input type="text" name="month_day" placeholder="e.g. May 21" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="month_day" value="{{ old('month_day') }}" placeholder="e.g. May 21" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -292,19 +300,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Names and Surname</label>
-                            <input type="text" name="candidate_name" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="candidate_name" value="{{ old('candidate_name') }}" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Baptism</label>
-                            <input type="text" name="place_of_baptism" placeholder="Parish Church, Town/City" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="place_of_baptism" value="{{ old('place_of_baptism') }}" placeholder="Parish Church, Town/City" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
-                            <input type="number" name="age" placeholder="Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="age" value="{{ old('age') }}" placeholder="Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Parish</label>
-                            <input type="text" name="parish_name" placeholder="Name of Parish" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="parish_name" value="{{ old('parish_name') }}" placeholder="Name of Parish" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -315,15 +323,15 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Father's Name and Surname</label>
-                            <input type="text" name="father_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="father_name" value="{{ old('father_name') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Mother's Name and Surname</label>
-                            <input type="text" name="mother_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="mother_name" value="{{ old('mother_name') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
-                            <input type="text" name="parents_residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="parents_residence" value="{{ old('parents_residence') }}" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -334,19 +342,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godfather's Name and Surname</label>
-                            <input type="text" name="godfather_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godfather_name" value="{{ old('godfather_name') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godfather)</label>
-                            <input type="text" name="godfather_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godfather_residence" value="{{ old('godfather_residence') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Godmother's Name and Surname</label>
-                            <input type="text" name="godmother_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godmother_name" value="{{ old('godmother_name') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Godmother)</label>
-                            <input type="text" name="godmother_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="godmother_residence" value="{{ old('godmother_residence') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -357,11 +365,11 @@
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister (Bishop / Priest)</label>
-                            <input type="text" name="minister_name" placeholder="Most Rev. / Rev. Fr. Name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" value="{{ old('minister_name') }}" placeholder="Most Rev. / Rev. Fr. Name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks..."></textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks...">{{ old('remarks') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -396,19 +404,19 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" value="{{ old('page_number') }}" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" value="{{ old('line_number') }}" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Year</label>
-                            <input type="text" name="year" placeholder="e.g. 2026" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="year" value="{{ old('year') }}" placeholder="e.g. 2026" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Month & Day</label>
-                            <input type="text" name="month_day" placeholder="e.g. May 21" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="month_day" value="{{ old('month_day') }}" placeholder="e.g. May 21" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -419,27 +427,31 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Groom</label>
-                            <input type="text" name="groom_name" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="groom_name" value="{{ old('groom_name') }}" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace (Contracting Party)</label>
-                            <input type="text" name="groom_birthplace" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="groom_birthplace" value="{{ old('groom_birthplace') }}" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
-                            <input type="number" name="groom_age" required placeholder="Groom's Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="groom_age" value="{{ old('groom_age') }}" required placeholder="Groom's Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
-                            <input type="text" name="groom_status" placeholder="Single / Widower" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="groom_status" value="{{ old('groom_status') }}" placeholder="Single / Widower" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
-                            <input type="text" name="groom_residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="groom_residence" value="{{ old('groom_residence') }}" placeholder="Street, Barangay, City/Municipality" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Parents</label>
-                            <input type="text" name="groom_parents" placeholder="Father & Mother Names" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="groom_parents" value="{{ old('groom_parents') }}" placeholder="Father & Mother Names" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Groom's Parents Residence</label>
+                            <input type="text" name="groom_parents_residence" value="{{ old('groom_parents_residence') }}" placeholder="Parents' Residence" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -450,27 +462,31 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Bride</label>
-                            <input type="text" name="bride_name" required placeholder="First Name M.I. Maiden Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="bride_name" value="{{ old('bride_name') }}" required placeholder="First Name M.I. Maiden Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Birthplace (Contracting Party)</label>
-                            <input type="text" name="bride_birthplace" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="bride_birthplace" value="{{ old('bride_birthplace') }}" placeholder="City/Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age</label>
-                            <input type="number" name="bride_age" required placeholder="Bride's Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="bride_age" value="{{ old('bride_age') }}" required placeholder="Bride's Age" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
-                            <input type="text" name="bride_status" placeholder="Single / Widow" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="bride_status" value="{{ old('bride_status') }}" placeholder="Single / Widow" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
-                            <input type="text" name="bride_residence" placeholder="Street, Barangay, City/Municipality" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="bride_residence" value="{{ old('bride_residence') }}" placeholder="Street, Barangay, City/Municipality" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Parents</label>
-                            <input type="text" name="bride_parents" placeholder="Father & Mother Names" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="bride_parents" value="{{ old('bride_parents') }}" placeholder="Father & Mother Names" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Bride's Parents Residence</label>
+                            <input type="text" name="bride_parents_residence" value="{{ old('bride_parents_residence') }}" placeholder="Parents' Residence" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -481,19 +497,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Witness Name and Surname</label>
-                            <input type="text" name="witness1_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="witness1_name" value="{{ old('witness1_name') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Witness 1)</label>
-                            <input type="text" name="witness1_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="witness1_residence" value="{{ old('witness1_residence') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Witness Name and Surname</label>
-                            <input type="text" name="witness2_name" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="witness2_name" value="{{ old('witness2_name') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence (Witness 2)</label>
-                            <input type="text" name="witness2_residence" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="witness2_residence" value="{{ old('witness2_residence') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -504,11 +520,11 @@
                     <div class="grid grid-cols-1 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" value="{{ old('minister_name') }}" placeholder="Rev. Fr. Name of Priest" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks..."></textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional remarks...">{{ old('remarks') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -543,11 +559,11 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Page Number</label>
-                            <input type="number" name="page_number" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="page_number" value="{{ old('page_number') }}" required min="1" max="200" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-gray-600 uppercase tracking-wider mb-1.5">Line Number</label>
-                            <input type="number" name="line_number" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="number" name="line_number" value="{{ old('line_number') }}" required min="1" max="10" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -558,28 +574,28 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name of Deceased</label>
-                            <input type="text" name="deceased_name" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="deceased_name" value="{{ old('deceased_name') }}" required placeholder="First Name M.I. Surname" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Age at Death</label>
-                            <input type="text" name="age" placeholder="e.g. 6 days, 6 months, 6 years" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="age" value="{{ old('age') }}" placeholder="e.g. 6 days, 6 months, 6 years" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Civil Status</label>
                             <select name="civil_status" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                                <option value="Single">Single</option>
-                                <option value="Married">Married</option>
-                                <option value="Widowed">Widowed</option>
-                                <option value="Child">Child</option>
+                                <option value="Single" {{ old('civil_status') == 'Single' ? 'selected' : '' }}>Single</option>
+                                <option value="Married" {{ old('civil_status') == 'Married' ? 'selected' : '' }}>Married</option>
+                                <option value="Widowed" {{ old('civil_status') == 'Widowed' ? 'selected' : '' }}>Widowed</option>
+                                <option value="Child" {{ old('civil_status') == 'Child' ? 'selected' : '' }}>Child</option>
                             </select>
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Spouse Name (if married)</label>
-                            <input type="text" name="spouse_name" placeholder="Name of spouse" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="spouse_name" value="{{ old('spouse_name') }}" placeholder="Name of spouse" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Residence</label>
-                            <input type="text" name="residence" placeholder="Barrio, Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="residence" value="{{ old('residence') }}" placeholder="Barrio, Municipality, Province" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -590,19 +606,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Death</label>
-                            <input type="date" name="death_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="date" name="death_date" value="{{ old('death_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Burial</label>
-                            <input type="date" name="burial_date" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="date" name="burial_date" value="{{ old('burial_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Cause of Death</label>
-                            <input type="text" name="cause_of_death" placeholder="Cause of death" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="cause_of_death" value="{{ old('cause_of_death') }}" placeholder="Cause of death" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Place of Burial</label>
-                            <input type="text" name="burial_place" value="Municipal Cemetery of Alcala" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="burial_place" value="{{ old('burial_place', 'Municipal Cemetery of Alcala') }}" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                     </div>
                 </div>
@@ -613,18 +629,18 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Name of Minister</label>
-                            <input type="text" name="minister_name" placeholder="Rev. Fr. Name of Priest" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <input type="text" name="minister_name" value="{{ old('minister_name') }}" placeholder="Rev. Fr. Name of Priest" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Received Sacraments?</label>
                             <select name="sacraments_received" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
-                                <option value="0">Not able to receive Sacraments</option>
-                                <option value="1">Received Sacraments before death</option>
+                                <option value="0" {{ old('sacraments_received') == '0' ? 'selected' : '' }}>Not able to receive Sacraments</option>
+                                <option value="1" {{ old('sacraments_received') == '1' ? 'selected' : '' }}>Received Sacraments before death</option>
                             </select>
                         </div>
                         <div class="md:col-span-2">
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Remarks</label>
-                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional notes..."></textarea>
+                            <textarea name="remarks" rows="3" class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 resize-none transition-all" placeholder="Additional notes...">{{ old('remarks') }}</textarea>
                         </div>
                     </div>
                 </div>
@@ -656,11 +672,11 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                     <div>
                         <label class="block text-xs font-bold uppercase text-gray-500 tracking-wider mb-1.5">Reference Location</label>
-                        <input type="text" name="reference_location" class="text-sm border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:border-gray-500 font-semibold text-gray-700 transition-all" placeholder="e.g. BK-PG-LN" required>
+                        <input type="text" name="reference_location" value="{{ old('reference_location') }}" class="text-sm border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:border-gray-500 font-semibold text-gray-700 transition-all" placeholder="e.g. BK-PG-LN" required>
                     </div>
                     <div>
                         <label class="block text-xs font-bold uppercase text-gray-500 tracking-wider mb-1.5">Candidate Name</label>
-                        <input type="text" name="candidate_name" class="text-sm border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:border-gray-500 font-semibold text-gray-700 transition-all" placeholder="Full Name" required>
+                        <input type="text" name="candidate_name" value="{{ old('candidate_name') }}" class="text-sm border border-gray-300 rounded px-3 py-2 w-full focus:outline-none focus:border-gray-500 font-semibold text-gray-700 transition-all" placeholder="Full Name" required>
                     </div>
                 </div>
 
