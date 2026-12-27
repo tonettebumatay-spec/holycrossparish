@@ -283,6 +283,25 @@ class RecordController extends Controller
         
         $record = $this->resolveModel($category)->findOrFail($id);
 
+        // ✅ BAGO: Parse YYYY/MM/DD date inputs (Baptism) to Y-m-d for DB
+        if ($category === 'baptism') {
+            foreach (['baptism_date', 'birth_date'] as $dateField) {
+                if ($request->filled($dateField)) {
+                    try {
+                        $request->merge([
+                            $dateField => \Carbon\Carbon::createFromFormat('Y/m/d', $request->$dateField)->format('Y-m-d'),
+                        ]);
+                    } catch (\Exception $e) {
+                        try {
+                            $request->merge([
+                                $dateField => \Carbon\Carbon::parse($request->$dateField)->format('Y-m-d'),
+                            ]);
+                        } catch (\Exception $e2) {}
+                    }
+                }
+            }
+        }
+
         // Handle splits/merges
         if ($category === 'baptism') {
             $candidateName = trim((string) $request->input('candidate_name'));
@@ -484,6 +503,25 @@ class RecordController extends Controller
             $rules['legitimacy'] = 'nullable|string';
         } else {
             $rules['legitimacy'] = 'nullable|string';
+        }
+
+        // ✅ BAGO: Bago mag-validate, i-parse muna ang YYYY/MM/DD date inputs (Baptism)
+        if ($category === 'baptism') {
+            foreach (['baptism_date', 'birth_date'] as $dateField) {
+                if ($request->filled($dateField)) {
+                    try {
+                        $request->merge([
+                            $dateField => \Carbon\Carbon::createFromFormat('Y/m/d', $request->$dateField)->format('Y-m-d'),
+                        ]);
+                    } catch (\Exception $e) {
+                        try {
+                            $request->merge([
+                                $dateField => \Carbon\Carbon::parse($request->$dateField)->format('Y-m-d'),
+                            ]);
+                        } catch (\Exception $e2) {}
+                    }
+                }
+            }
         }
 
         $request->validate($rules);

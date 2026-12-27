@@ -43,7 +43,7 @@
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-gray-50 border-b border-gray-200">
                         <tr class="text-[10px] font-black text-gray-500 uppercase tracking-tighter">
-                            <th class="px-6 py-4">BK/PG/LN</th>
+                            <th class="px-6 py-4">No.</th>
                             <th class="px-6 py-4">Candidate & Legitimacy</th>
                             <th class="px-6 py-4">Birth Details</th>
                             <th class="px-6 py-4">Parents</th>
@@ -55,8 +55,8 @@
                             <tr class="hover:bg-gray-50 transition italic record-row"
                                 data-search="{{ strtolower(trim(($record->first_name ?? '') . ' ' . ($record->middle_name ?? '') . ' ' . ($record->last_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}"
                                 data-page="{{ $record->page_number ?? 1 }}">
-                                <td class="px-6 py-4 text-xs font-bold text-gray-700">
-                                    {{ $record->book_number }}/{{ $record->page_number }}/{{ $record->line_number }}
+                                <td class="px-6 py-4 text-xs font-bold text-gray-500">
+                                    {{ $record->line_number }}
                                 </td>
                                 <td class="px-6 py-4">
                                     <div class="text-sm font-black text-gray-900 uppercase">

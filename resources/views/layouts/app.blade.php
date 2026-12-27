@@ -209,6 +209,13 @@
                 allowInput: false,
             });
 
+            // ✅ BAGO: Flatpickr para sa Baptism date inputs (YYYY/MM/DD format + calendar picker)
+            flatpickr(".flatpickr-baptism-date", {
+                dateFormat: "Y/m/d",
+                allowInput: true,
+                theme: "dark",
+            });
+
             const flashSuccess = document.getElementById('flash-success');
             if (flashSuccess) {
                 setTimeout(() => {

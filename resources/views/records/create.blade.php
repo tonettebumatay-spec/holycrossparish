@@ -1,6 +1,10 @@
 @extends('layouts.index')
 
 @section('content')
+<!-- Flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+
 <div class="w-full min-h-screen bg-[#f8fafc] py-12 px-4 flex flex-col items-center justify-start font-sans">
     
     <div class="w-full max-w-4xl bg-white rounded-lg shadow-[0_10px_30px_rgba(0,0,0,0.08)] border border-gray-100 p-6 md:p-10 space-y-8 mt-4">
@@ -70,7 +74,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Baptism</label>
-                            <input type="date" name="baptism_date" value="{{ old('baptism_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <!-- ✅ FIXED: Inline style para siguradong nasa loob ng input ang icon -->
+                            <div style="position: relative;">
+                                <input type="text" name="baptism_date" value="{{ old('baptism_date') }}" placeholder="YYYY/MM/DD" required 
+                                       class="flatpickr-baptism-date text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all"
+                                       style="padding-right: 2.5rem;">
+                                <svg style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); width: 1rem; height: 1rem; color: #6b7280; pointer-events: none;"
+                                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -92,7 +108,19 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Date of Birth</label>
-                            <input type="date" name="birth_date" value="{{ old('birth_date') }}" required class="text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all">
+                            <!-- ✅ FIXED: Inline style para siguradong nasa loob ng input ang icon -->
+                            <div style="position: relative;">
+                                <input type="text" name="birth_date" value="{{ old('birth_date') }}" placeholder="YYYY/MM/DD" required 
+                                       class="flatpickr-baptism-date text-sm w-full bg-white border border-gray-300 rounded px-3 py-2.5 text-gray-800 focus:outline-none focus:border-gray-500 transition-all"
+                                       style="padding-right: 2.5rem;">
+                                <svg style="position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); width: 1rem; height: 1rem; color: #6b7280; pointer-events: none;"
+                                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-gray-600 mb-1.5">Legitimacy</label>
@@ -694,4 +722,18 @@
 
     </div>
 </div>
+
+<!-- ✅ BAGO: Flatpickr JS + initializer para sa Baptism date inputs (YYYY/MM/DD + calendar) -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.flatpickr) {
+            flatpickr(".flatpickr-baptism-date", {
+                dateFormat: "Y/m/d",
+                allowInput: true,
+                theme: "dark",
+            });
+        }
+    });
+</script>
 @endsection

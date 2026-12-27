@@ -32,7 +32,6 @@
                 </button>
             </div>
 
-            <!-- Client-side Search Bar -->
             <div class="flex justify-center mb-4">
                 <div class="relative flex items-center gap-3">
                     <input type="text" id="record-search" placeholder="Search funeral records by name or BK/PG/LN..."
@@ -44,7 +43,7 @@
                 <table class="w-full text-left border-collapse">
                     <thead class="bg-gray-50 border-b border-gray-200">
                         <tr class="text-[10px] font-black text-gray-500 uppercase tracking-tighter">
-                            <th class="px-6 py-4">BK/PG/LN</th>
+                            <th class="px-6 py-4">No.</th>
                             <th class="px-6 py-4">Deceased Name</th>
                             <th class="px-6 py-4">Residence</th>
                             <th class="px-6 py-4">Age</th>
@@ -60,8 +59,8 @@
                             <tr class="hover:bg-gray-50 transition italic record-row"
                                 data-search="{{ strtolower(trim(($record->deceased_name ?? '') . ' ' . ($record->book_number ?? '') . '/' . ($record->page_number ?? '') . '/' . ($record->line_number ?? ''))) }}"
                                 data-page="{{ $record->page_number ?? 1 }}">
-                                <td class="px-6 py-4 text-xs font-bold text-gray-700">
-                                    {{ $record->book_number }}/{{ $record->page_number }}/{{ $record->line_number }}
+                                <td class="px-6 py-4 text-xs font-bold text-gray-500">
+                                    {{ $record->line_number }}
                                 </td>
                                 <td class="px-6 py-4">
                                     <div class="text-sm font-black text-gray-900 uppercase">{{ $record->deceased_name ?? 'N/A' }}</div>
